@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A4 直式圖卡 - 風格 2 漸層極致升級版 (心流狀態)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #1E232A;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      padding: 40px 20px;
+      color: #3C3C3D;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .preview-header {
+      color: #FFFFFF;
+      text-align: center;
+      max-width: 800px;
+    }
+    .preview-header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .preview-header p {
+      font-size: 15px;
+      color: #CBD5E1;
+      line-height: 1.5;
+    }
+
+    /* =========================================================
+       A4 直式畫布規格 (標準 A4 比例 1 : 1.414)
+       尺寸：寬 680px，高 962px (對應輸出高畫質截圖 1240 x 1754)
+       ========================================================= */
+    .a4-canvas {
+      width: 680px;
+      height: 962px;
+      border-radius: 32px;
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+      /* 全局馬卡龍夢幻極光漸層基底 (粉紫藍綠溫潤融合) */
+      background: linear-gradient(135deg, 
+        #FFF0F6 0%, 
+        #F0FDF4 30%, 
+        #E6FFFB 60%, 
+        #F9F0FF 100%
+      );
+      border: 4px solid #FFFFFF;
+    }
+
+    /* =========================================================
+       流動極光與 3D 浮雕果凍裝飾層
+       ========================================================= */
+    .bg-gradient-mesh {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* 背景大面積夢幻色彩暈染 (Aurora Mesh Glow) */
+    .mesh-glow-pink {
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 182, 219, 0.65) 0%, rgba(255, 216, 238, 0) 70%);
+      filter: blur(40px);
+    }
+    .mesh-glow-mint {
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(142, 234, 222, 0.65) 0%, rgba(178, 230, 230, 0) 70%);
+      filter: blur(45px);
+    }
+    .mesh-glow-purple {
+      position: absolute;
+      top: 38%;
+      left: 10%;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(211, 188, 255, 0.5) 0%, rgba(239, 219, 255, 0) 70%);
+      filter: blur(50px);
+    }
+
+    /* 3D 飽滿立體漸層幾何 (帶高光與雙層內外陰影) */
+    .geo-3d {
+      position: absolute;
+      z-index: 2;
+    }
+
+    /* 1. 右上：高光多色粉紫果凍大圓球 */
+    .geo-jelly-sphere {
+      top: -25px;
+      right: -20px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, 
+        #FFFFFF 0%, 
+        #FFD6EB 25%, 
+        #FF85C0 60%, 
+        #B37FEB 95%
+      );
+      opacity: 0.75;
+      box-shadow: 0 16px 32px rgba(235, 47, 150, 0.25), inset -8px -8px 16px rgba(114, 46, 209, 0.35);
+    }
+
+    /* 2. 左側：薄荷湖水綠雙色流光膠囊 */
+    .geo-jelly-pill {
+      top: 240px;
+      left: -40px;
+      width: 150px;
+      height: 70px;
+      border-radius: 45px;
+      background: linear-gradient(135deg, #FFFFFF 0%, #B2E6E6 40%, #36CFC9 100%);
+      transform: rotate(32deg);
+      opacity: 0.7;
+      box-shadow: 0 14px 28px rgba(19, 194, 194, 0.25), inset 4px 4px 10px rgba(255, 255, 255, 0.9), inset -4px -4px 10px rgba(0, 109, 117, 0.3);
+    }
+
+    /* 3. 右下：香芋紫斜角 Chubby 方塊 (雙色高光) */
+    .geo-jelly-cube {
+      bottom: -25px;
+      right: 25px;
+      width: 135px;
+      height: 135px;
+      border-radius: 36px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #D3ADF7 45%, #9254DE 100%);
+      transform: rotate(-18deg);
+      opacity: 0.65;
+      box-shadow: 0 16px 32px rgba(146, 84, 222, 0.25), inset 4px 4px 8px rgba(255, 255, 255, 0.9), inset -4px -4px 8px rgba(83, 29, 171, 0.35);
+    }
+
+    /* 4. 左下小鵝黃軟糖球 */
+    .geo-jelly-yellow {
+      bottom: 25px;
+      left: 15px;
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FFF566 50%, #FFC53D 100%);
+      opacity: 0.65;
+      box-shadow: 0 8px 18px rgba(250, 173, 20, 0.25);
+    }
+
+    /* 5. 浮空彩色微透反光氣泡 */
+    .geo-bubble-1 {
+      top: 14%;
+      left: 20%;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #B2E6E6);
+      opacity: 0.55;
+    }
+    .geo-bubble-2 {
+      bottom: 22%;
+      right: 36%;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #FFFFFF, #FFD8EE);
+      opacity: 0.6;
+    }
+
+    /* =========================================================
+       內容層 (半透明果凍卡片 + 漸層邊框與亮色漸層徽章)
+       ========================================================= */
+    .content-container {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    /* 頂部標籤與標題 */
+    .header-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    /* 漸層分類標籤 */
+    .category-tag {
+      background: linear-gradient(135deg, #FF85C0 0%, #B37FEB 100%);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(235, 47, 150, 0.25);
+    }
+    .topic-tag {
+      background: rgba(255, 255, 255, 0.85);
+      color: #3C3C3D;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .title-row {
+      margin-bottom: 20px;
+      max-width: 480px; /* 留出右上角視野給馬卡龍果凍球 */
+    }
+    .main-title {
+      font-size: 28px;
+      font-weight: 900;
+      color: #262B33;
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+    }
+    .header-badge {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,240,246,0.85));
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 10px 20px rgba(255, 133, 192, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      flex-shrink: 0;
+    }
+
+    /* 核心定義卡片：帶有雙色柔光漸層邊框與透明度 */
+    .definition-box {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 250, 252, 0.82) 100%);
+      border: 2px solid #FFFFFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 25px rgba(235, 47, 150, 0.06), 0 2px 8px rgba(0,0,0,0.02);
+    }
+    .def-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FFE58F 0%, #FFD666 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(250, 173, 20, 0.3);
+    }
+    .def-text {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: #3C3C3D;
+    }
+    .def-text strong {
+      color: #D4380D;
+      font-weight: 800;
+      background: linear-gradient(120deg, rgba(255,214,102,0.3) 0%, rgba(255,133,192,0.2) 100%);
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+      white-space: nowrap;
+    }
+
+    /* 三大要點：縱向堆疊果凍卡片，帶豐富漸層頂條與漸層 Badge */
+    .points-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    .point-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 100%);
+      border: 2px solid #FFFFFF;
+      border-radius: 22px;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 12px 24px rgba(100, 116, 139, 0.08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 漸層頂邊彩色光芒 (Gradient Top Borders) */
+    .point-1 { border-top: 6px solid; border-image: linear-gradient(90deg, #FF85C0, #FFADD2) 1; border-top-left-radius: 22px; border-top-right-radius: 22px; }
+    .point-2 { border-top: 6px solid; border-image: linear-gradient(90deg, #36CFC9, #87E8DE) 1; border-top-left-radius: 22px; border-top-right-radius: 22px; }
+    .point-3 { border-top: 6px solid; border-image: linear-gradient(90deg, #B37FEB, #D3ADF7) 1; border-top-left-radius: 22px; border-top-right-radius: 22px; }
+
+    .point-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #262B33;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .point-desc {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #4A4A4B;
+    }
+    
+    /* 漸層原理/解法膠囊標籤 */
+    .badge-principle {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      display: inline-block;
+      white-space: nowrap;
+      background: #F1F5F9;
+      color: #475569;
+    }
+    .point-1 .badge-solution {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      display: inline-block;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #FFF0F6 0%, #FFD6EB 100%);
+      color: #EB2F96;
+      border: 1px solid #FFADD2;
+    }
+    .point-2 .badge-solution {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      display: inline-block;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #E6FFFB 0%, #B5F5EC 100%);
+      color: #13C2C2;
+      border: 1px solid #87E8DE;
+    }
+    .point-3 .badge-solution {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      display: inline-block;
+      white-space: nowrap;
+      background: linear-gradient(135deg, #F9F0FF 0%, #EFDBFF 100%);
+      color: #722ED1;
+      border: 1px solid #D3ADF7;
+    }
+
+    /* 底部口訣與頁尾：漸層彩虹邊框與發光感 */
+    .footer-bar {
+      border-radius: 20px;
+      padding: 14px 22px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #FFFFFF;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .formula-box {
+      font-size: 13.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #3C3C3D;
+    }
+    .formula-highlight {
+      background: linear-gradient(90deg, #EB2F96 0%, #722ED1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #94A3B8;
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-header">
+    <h1>🍨 風格 2 漸層極致升級版 — 3D Glass Jelly (A4 直式)</h1>
+    <p>強化了全域極光漸層網格（Aurora Mesh Glow）、高光多色立體果凍球、雙色漸層膠囊與漸層文字特效！</p>
+  </div>
+
+  <div class="a4-canvas">
+    <!-- 背景流動漸層網格與 3D 浮雕裝飾層 -->
+    <div class="bg-gradient-mesh">
+      <!-- 柔光極光漸層暈染 -->
+      <div class="mesh-glow-pink"></div>
+      <div class="mesh-glow-mint"></div>
+      <div class="mesh-glow-purple"></div>
+
+      <!-- 立體 3D 果凍高光幾何 -->
+      <div class="geo-3d geo-jelly-sphere"></div>
+      <div class="geo-3d geo-jelly-pill"></div>
+      <div class="geo-3d geo-jelly-cube"></div>
+      <div class="geo-3d geo-jelly-yellow"></div>
+      <div class="geo-3d geo-bubble-1"></div>
+      <div class="geo-3d geo-bubble-2"></div>
+    </div>
+
+    <!-- 前景資訊層 -->
+    <div class="content-container">
+      <!-- 頂部資訊列 -->
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">認知心理學</span>
+          <span class="tag topic-tag">心流機制</span>
+          <span class="tag topic-tag">深度專注</span>
+          <span class="tag topic-tag">內在動機</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">什麼是心流狀態？<br>大腦最高效的沉浸體驗</h2>
+        </div>
+      </div>
+
+      <!-- 核心定義卡片 -->
+      <div class="definition-box">
+        <div class="def-icon-box">💡</div>
+        <div class="def-text">
+          <strong>核心定義：</strong>心流 (Flow) 是一種將全副精神投入當下的<strong>「極致沉浸體驗」</strong>。在此狀態下自我審查退場、時間感扭曲消失，伴隨充沛掌控感與最高產出。
+        </div>
+      </div>
+
+      <!-- 三大觸發要點 (直式垂直堆疊果凍卡片) -->
+      <div class="points-stack">
+        <div class="point-card point-1">
+          <div class="point-title"><span>🎯</span> 1. 挑戰與技能的「黃金通道」</div>
+          <div class="point-desc">
+            <p><span class="badge-principle">原理</span>太難引發焦慮癱瘓；太容易則感到無聊分心。</p>
+            <p><span class="badge-solution">解法</span>挑選難度略高於自身現有技能約 4% 的任務，讓大腦處在最佳刺激區間。</p>
+          </div>
+        </div>
+
+        <div class="point-card point-2">
+          <div class="point-title"><span>⚡</span> 2. 清晰的「即時反饋機制」</div>
+          <div class="point-desc">
+            <p><span class="badge-principle">原理</span>模糊的目標會讓大腦持續耗損能量去猜測下一步。</p>
+            <p><span class="badge-solution">解法</span>建立微小且具體的階段目標，每做一步就能即時確認對錯，維持專注鏈條。</p>
+          </div>
+        </div>
+
+        <div class="point-card point-3">
+          <div class="point-title"><span>🧘</span> 3. 自我評價暫停：關閉審查</div>
+          <div class="point-desc">
+            <p><span class="badge-principle">原理</span>過度在乎他人評價會啟動前額葉的批判迴路，打碎專注。</p>
+            <p><span class="badge-solution">解法</span>注意力全然移至當前動作，忘記「我表現得好不好」，進入純粹執行。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部口訣 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span>✨ 實踐口訣：</span>
+          <span class="formula-highlight">目標極清楚、難度多一點、屏蔽雜訊源、行動成自發！</span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #02</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

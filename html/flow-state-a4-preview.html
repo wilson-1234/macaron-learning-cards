@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A4 直式圖卡 - 三種馬卡龍融合風格展示 (心流狀態)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #262B33;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      padding: 40px 20px;
+      color: #3C3C3D;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .preview-header {
+      color: #FFFFFF;
+      text-align: center;
+      max-width: 900px;
+    }
+    .preview-header h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .preview-header p {
+      font-size: 15px;
+      color: #CBD5E1;
+      line-height: 1.6;
+    }
+
+    .style-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+    }
+    .style-badge {
+      background: #FFFFFF;
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 800;
+      font-size: 17px;
+      color: #3C3C3D;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+    }
+    .style-badge span.sub {
+      font-size: 13.5px;
+      font-weight: normal;
+      color: #64748B;
+    }
+
+    /* =========================================================
+       A4 直式畫布規格 (標準 A4 比例 1 : 1.414)
+       預覽比例：寬 680px，高約 962px (對應高解析截圖 1240 x 1754)
+       ========================================================= */
+    .a4-canvas {
+      width: 680px;
+      height: 962px;
+      border-radius: 28px;
+      padding: 40px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -10px rgba(0,0,0,0.45);
+      background-color: #F8F8F8;
+    }
+
+    /* 共有文字階層 */
+    .header-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 16px;
+    }
+    .title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .main-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: #3C3C3D;
+      letter-spacing: -0.5px;
+      line-height: 1.3;
+    }
+    .header-emoji {
+      font-size: 40px;
+      flex-shrink: 0;
+    }
+
+    /* 核心定義 Box */
+    .definition-box {
+      border-radius: 20px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+    .def-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .def-text {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #3C3C3D;
+    }
+    .def-text strong {
+      font-weight: 800;
+    }
+
+    /* A4 直向三要點：縱向垂直堆疊 (3 Cards Vertical Stack) */
+    .points-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .point-card {
+      border-radius: 18px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .point-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .point-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #4A4A4B;
+    }
+    .point-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+      display: inline-block;
+    }
+
+    /* 底部口訣與頁尾 */
+    .footer-bar {
+      border-radius: 16px;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    .formula-box {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .brand-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #8E8E93;
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================================================
+       風格 1：有機流動軟糖風 (Organic Flow Blobs)
+       靈感來源：PPT 裡面的 Freeform 不規則大色塊，像融化冰淇淋般自然包覆兩角
+       ========================================================================= */
+    .style-1 {
+      border: 3px solid #E2E8F0;
+    }
+    /* 背景兩大有機流動色塊 (Blob) */
+    .s1-blob-top {
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 320px;
+      height: 320px;
+      background: #FFD8EE; /* PPT 原汁原味櫻花粉 */
+      border-radius: 43% 57% 65% 35% / 40% 45% 55% 60%;
+      opacity: 0.55;
+      z-index: 1;
+    }
+    .s1-blob-bottom {
+      position: absolute;
+      bottom: -70px;
+      left: -60px;
+      width: 340px;
+      height: 340px;
+      background: #B2E6E6; /* PPT 原汁原味薄荷綠 */
+      border-radius: 58% 42% 38% 62% / 50% 63% 37% 50%;
+      opacity: 0.5;
+      z-index: 1;
+    }
+    .s1-blob-center {
+      position: absolute;
+      top: 48%;
+      right: -40px;
+      width: 140px;
+      height: 140px;
+      background: #C2A8F5; /* 香芋紫 */
+      border-radius: 49% 51% 40% 60% / 60% 44% 56% 40%;
+      opacity: 0.35;
+      z-index: 1;
+    }
+
+    .style-1 .category-tag { background: #3C3C3D; color: #FFFFFF; }
+    .style-1 .topic-tag { background: rgba(255,255,255,0.85); color: #3C3C3D; border: 1px solid #E2E8F0; }
+    
+    .style-1 .definition-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #E2E8F0;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+    }
+    .style-1 .point-card {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #E2E8F0;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.02);
+    }
+    .style-1 .point-1 { border-left: 6px solid #FF85C0; }
+    .style-1 .point-2 { border-left: 6px solid #48D1CC; }
+    .style-1 .point-3 { border-left: 6px solid #B37FEB; }
+
+    .style-1 .point-1 .point-badge { background: #FFF0F6; color: #EB2F96; }
+    .style-1 .point-2 .point-badge { background: #E6FFFB; color: #13C2C2; }
+    .style-1 .point-3 .point-badge { background: #F9F0FF; color: #722ED1; }
+
+    .style-1 .footer-bar {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px solid #E2E8F0;
+    }
+    .style-1 .formula-text { color: #EB2F96; font-weight: 800; }
+
+    /* =========================================================================
+       風格 2：Q 彈立體浮雕果凍風 (3D Glass Jelly)
+       特色：融合我們先前設計的 3D 高光球體與膠囊，搭配 PPT 精準粉綠紫配色
+       ========================================================================= */
+    .style-2 {
+      border: 3px solid #CBD5E1;
+      background: linear-gradient(180deg, #F8F8F8 0%, #F5F7FA 100%);
+    }
+    .s2-pink-sphere {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FFB6DB 50%, #FF80BF 90%);
+      opacity: 0.45;
+      filter: drop-shadow(0 10px 15px rgba(255, 128, 191, 0.25));
+      z-index: 1;
+    }
+    .s2-mint-pill {
+      position: absolute;
+      top: 260px;
+      left: -35px;
+      width: 130px;
+      height: 60px;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #E6FFFB 0%, #B2E6E6 50%, #5CDBD3 100%);
+      transform: rotate(35deg);
+      opacity: 0.45;
+      box-shadow: inset 2px 2px 5px rgba(255,255,255,0.9), 0 8px 16px rgba(92, 219, 211, 0.2);
+      z-index: 1;
+    }
+    .s2-purple-cube {
+      position: absolute;
+      bottom: -20px;
+      right: 30px;
+      width: 120px;
+      height: 120px;
+      border-radius: 32px;
+      background: linear-gradient(145deg, #EFDBFF, #C2A8F5);
+      transform: rotate(-15deg);
+      opacity: 0.4;
+      box-shadow: inset 3px 3px 6px rgba(255,255,255,0.8), 0 10px 20px rgba(194, 168, 245, 0.25);
+      z-index: 1;
+    }
+
+    .style-2 .category-tag { background: #3C3C3D; color: #FFF; }
+    .style-2 .topic-tag { background: #FFF; color: #3C3C3D; border: 1px solid #E2E8F0; }
+    .style-2 .definition-box {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #E2E8F0;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 24px rgba(60, 60, 61, 0.05);
+    }
+    .style-2 .point-card {
+      background: rgba(255, 255, 255, 0.88);
+      border: 2px solid #E2E8F0;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 20px rgba(60, 60, 61, 0.04);
+    }
+    .style-2 .point-1 { border-top: 5px solid #FF85C0; }
+    .style-2 .point-2 { border-top: 5px solid #5CDBD3; }
+    .style-2 .point-3 { border-top: 5px solid #B37FEB; }
+
+    .style-2 .point-1 .point-badge { background: #FFF0F6; color: #D4380D; }
+    .style-2 .point-2 .point-badge { background: #E6FFFB; color: #08979C; }
+    .style-2 .point-3 .point-badge { background: #F9F0FF; color: #531DAB; }
+
+    .style-2 .footer-bar {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #E2E8F0;
+    }
+    .style-2 .formula-text { color: #08979C; font-weight: 800; }
+
+    /* =========================================================================
+       風格 3：PPT 日雜卡片塊狀風 (Zakka Editorial Color-Block)
+       特色：直接將 PPT 中的馬卡龍色作為 3 大要點卡片的柔和純色底，日雜編輯感極強
+       ========================================================================= */
+    .style-3 {
+      border: 3px solid #E2E8F0;
+      background: #FFFFFF;
+    }
+    .style-3 .category-tag { background: #3C3C3D; color: #FFF; }
+    .style-3 .topic-tag { background: #F8F8F8; color: #3C3C3D; }
+
+    .style-3 .definition-box {
+      background: #F8F8F8;
+      border: 2px solid #ECECEC;
+    }
+    .style-3 .point-1 {
+      background: #FFF0F6; /* 馬卡龍粉底色 */
+      border: 1.5px solid #FFD8EE;
+    }
+    .style-3 .point-2 {
+      background: #E6FFFB; /* 馬卡龍薄荷綠底色 */
+      border: 1.5px solid #B2E6E6;
+    }
+    .style-3 .point-3 {
+      background: #F9F0FF; /* 馬卡龍香芋紫底色 */
+      border: 1.5px solid #EFDBFF;
+    }
+
+    .style-3 .point-1 .point-title { color: #C41D7F; }
+    .style-3 .point-2 .point-title { color: #006D75; }
+    .style-3 .point-3 .point-title { color: #531DAB; }
+
+    .style-3 .point-1 .point-badge { background: #FFADD2; color: #780650; }
+    .style-3 .point-2 .point-badge { background: #87E8DE; color: #00474F; }
+    .style-3 .point-3 .point-badge { background: #D3ADF7; color: #22075E; }
+
+    .style-3 .footer-bar {
+      background: #F8F8F8;
+      border: 2px solid #ECECEC;
+    }
+    .style-3 .formula-text { color: #722ED1; font-weight: 800; }
+  </style>
+</head>
+<body>
+
+  <div class="preview-header">
+    <h1>📑 A4 直式圖卡 — 3 款馬卡龍融合風格展示</h1>
+    <p>主題：《什麼是心流狀態？大腦最高效的沉浸體驗》<br>全版面依照標準 A4 直式比例（1 : 1.414）重新佈局，融合 PPT 的石墨灰、馬卡龍粉、薄荷綠與香芋紫！</p>
+  </div>
+
+  <!-- 風格 1：有機流動軟糖風 (Organic Flow Blobs) -->
+  <div class="style-row">
+    <div class="style-badge">
+      <span>🫧 風格 1：有機流動軟糖風 (Organic Flow Blobs)</span>
+      <span class="sub">— 最貼近 PPT 原生設計！融化冰淇淋般的非對稱有機大色塊，自然包覆兩角</span>
+    </div>
+
+    <div class="a4-canvas style-1">
+      <!-- PPT 風格有機不規則色塊 -->
+      <div class="s1-blob-top"></div>
+      <div class="s1-blob-bottom"></div>
+      <div class="s1-blob-center"></div>
+
+      <!-- 頂部資訊列 -->
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">認知心理學</span>
+          <span class="tag topic-tag">心流機制</span>
+          <span class="tag topic-tag">深度專注</span>
+          <span class="tag topic-tag">內在動機</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">什麼是心流狀態？<br>大腦最高效的沉浸體驗</h2>
+          <div class="header-emoji">🌊</div>
+        </div>
+      </div>
+
+      <!-- 核心定義 -->
+      <div class="definition-box">
+        <div class="def-icon">💡</div>
+        <div class="def-text">
+          <strong>核心定義：</strong>心流 (Flow) 是一種將全副精神投入當下的<strong>「極致沉浸體驗」</strong>。在此狀態下自我審查退場、時間感消失，伴隨充沛掌控感與最高產出。
+        </div>
+      </div>
+
+      <!-- 三大觸發要點 (直式垂直排列) -->
+      <div class="points-stack">
+        <div class="point-card point-1">
+          <div class="point-title"><span>🎯</span> 1. 挑戰與技能的「黃金通道」</div>
+          <div class="point-desc">
+            <p><span class="point-badge">原理</span>太難引發焦慮癱瘓；太容易則感到無聊分心。</p>
+            <p><span class="point-badge">解法</span>挑選難度略高於自身現有技能約 4% 的任務，讓大腦處在最佳刺激區間。</p>
+          </div>
+        </div>
+
+        <div class="point-card point-2">
+          <div class="point-title"><span>⚡</span> 2. 清晰的「即時反饋機制」</div>
+          <div class="point-desc">
+            <p><span class="point-badge">原理</span>模糊的目標會讓大腦持續耗損能量去猜測下一步。</p>
+            <p><span class="point-badge">解法</span>建立微小且具體的階段目標，每做一步就能即時確認對錯，維持專注鏈條。</p>
+          </div>
+        </div>
+
+        <div class="point-card point-3">
+          <div class="point-title"><span>🧘</span> 3. 自我評價暫停：關閉審查</div>
+          <div class="point-desc">
+            <p><span class="point-badge">原理</span>過度在乎他人評價會啟動前額葉的批判迴路，打碎專注。</p>
+            <p><span class="point-badge">解法</span>注意力全然移至當前動作，忘記「我表現得好不好」，進入純粹執行。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部口訣 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span>✨ 實踐口訣：</span>
+          <span class="formula-text">目標極清楚、難度多一點、屏蔽雜訊源、行動成自發！</span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #02</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 風格 2：Q 彈立體浮雕果凍風 (3D Glass Jelly) -->
+  <div class="style-row">
+    <div class="style-badge">
+      <span>🍨 風格 2：Q 彈立體浮雕果凍風 (3D Glass Jelly)</span>
+      <span class="sub">— 結合先前高光球體、微透明毛玻璃卡片與 PPT 精確粉綠紫漸層</span>
+    </div>
+
+    <div class="a4-canvas style-2">
+      <!-- 3D 浮雕高光元素 -->
+      <div class="s2-pink-sphere"></div>
+      <div class="s2-mint-pill"></div>
+      <div class="s2-purple-cube"></div>
+
+      <!-- 頂部資訊列 -->
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">認知心理學</span>
+          <span class="tag topic-tag">心流機制</span>
+          <span class="tag topic-tag">深度專注</span>
+          <span class="tag topic-tag">內在動機</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">什麼是心流狀態？<br>大腦最高效的沉浸體驗</h2>
+          <div class="header-emoji">🌊</div>
+        </div>
+      </div>
+
+      <!-- 核心定義 -->
+      <div class="definition-box">
+        <div class="def-icon">💡</div>
+        <div class="def-text">
+          <strong>核心定義：</strong>心流 (Flow) 是一種將全副精神投入當下的<strong>「極致沉浸體驗」</strong>。在此狀態下自我審查退場、時間感消失，伴隨充沛掌控感與最高產出。
+        </div>
+      </div>
+
+      <!-- 三大觸發要點 -->
+      <div class="points-stack">
+        <div class="point-card point-1">
+          <div class="point-title"><span>🎯</span> 1. 挑戰與技能的「黃金通道」</div>
+          <div class="point-desc">
+            <p><span class="point-badge">原理</span>太難引發焦慮癱瘓；太容易則感到無聊分心。</p>
+            <p><span class="point-badge">解法</span>挑選難度略高於自身現有技能約 4% 的任務，讓大腦處在最佳刺激區間。</p>
+          </div>
+        </div>
+
+        <div class="point-card point-2">
+          <div class="point-title"><span>⚡</span> 2. 清晰的「即時反饋機制」</div>
+          <div class="point-desc">
+            <p><span class="point-badge">原理</span>模糊的目標會讓大腦持續耗損能量去猜測下一步。</p>
+            <p><span class="point-badge">解法</span>建立微小且具體的階段目標，每做一步就能即時確認對錯，維持專注鏈條。</p>
+          </div>
+        </div>
+
+        <div class="point-card point-3">
+          <div class="point-title"><span>🧘</span> 3. 自我評價暫停：關閉審查</div>
+          <div class="point-desc">
+            <p><span class="point-badge">原理</span>過度在乎他人評價會啟動前額葉的批判迴路，打碎專注。</p>
+            <p><span class="point-badge">解法</span>注意力全然移至當前動作，忘記「我表現得好不好」，進入純粹執行。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部口訣 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span>✨ 實踐口訣：</span>
+          <span class="formula-text">目標極清楚、難度多一點、屏蔽雜訊源、行動成自發！</span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #02</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 風格 3：PPT 日雜卡片塊狀風 (Zakka Editorial Color-Block) -->
+  <div class="style-row">
+    <div class="style-badge">
+      <span>🎨 風格 3：PPT 日雜卡片塊狀風 (Zakka Color-Block)</span>
+      <span class="sub">— 大面積直接套用 PPT 馬卡龍色卡片底色，色塊層次鮮明、日雜編輯風格</span>
+    </div>
+
+    <div class="a4-canvas style-3">
+      <!-- 頂部資訊列 -->
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">認知心理學</span>
+          <span class="tag topic-tag">心流機制</span>
+          <span class="tag topic-tag">深度專注</span>
+          <span class="tag topic-tag">內在動機</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">什麼是心流狀態？<br>大腦最高效的沉浸體驗</h2>
+          <div class="header-emoji">🌊</div>
+        </div>
+      </div>
+
+      <!-- 核心定義 -->
+      <div class="definition-box">
+        <div class="def-icon">💡</div>
+        <div class="def-text">
+          <strong>核心定義：</strong>心流 (Flow) 是一種將全副精神投入當下的<strong>「極致沉浸體驗」</strong>。在此狀態下自我審查退場、時間感消失，伴隨充沛掌控感與最高產出。
+        </div>
+      </div>
+
+      <!-- 三大觸發要點 (不同馬卡龍底色卡片) -->
+      <div class="points-stack">
+        <div class="point-card point-1">
+          <div class="point-title"><span>🎯</span> 1. 挑戰與技能的「黃金通道」</div>
+          <div class="point-desc">
+            <p><span class="point-badge">原理</span>太難引發焦慮癱瘓；太容易則感到無聊分心。</p>
+            <p><span class="point-badge">解法</span>挑選難度略高於自身現有技能約 4% 的任務，讓大腦處在最佳刺激區間。</p>
+          </div>
+        </div>
+
+        <div class="point-card point-2">
+          <div class="point-title"><span>⚡</span> 2. 清晰的「即時反饋機制」</div>
+          <div class="point-desc">
+            <p><span class="point-badge">原理</span>模糊的目標會讓大腦持續耗損能量去猜測下一步。</p>
+            <p><span class="point-badge">解法</span>建立微小且具體的階段目標，每做一步就能即時確認對錯，維持專注鏈條。</p>
+          </div>
+        </div>
+
+        <div class="point-card point-3">
+          <div class="point-title"><span>🧘</span> 3. 自我評價暫停：關閉審查</div>
+          <div class="point-desc">
+            <p><span class="point-badge">原理</span>過度在乎他人評價會啟動前額葉的批判迴路，打碎專注。</p>
+            <p><span class="point-badge">解法</span>注意力全然移至當前動作，忘記「我表現得好不好」，進入純粹執行。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部口訣 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span>✨ 實踐口訣：</span>
+          <span class="formula-text">目標極清楚、難度多一點、屏蔽雜訊源、行動成自發！</span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #02</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

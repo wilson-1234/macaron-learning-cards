@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 模型架構解密：標準 4B vs. A3B vs. E4B - 學習圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../templates/macaron-style.css">
+  <style>
+    .title-br-a4 { display: none; }
+    .icon-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-canvas { padding: 32px 44px; }
+    .header-tags { margin-bottom: 8px; }
+    .title-row { margin-bottom: 10px; max-width: 88%; }
+    .main-title { font-size: 28px; }
+    .definition-box { padding: 12px 20px; margin-bottom: 14px; }
+    .def-text { font-size: 14.5px; }
+    .points-grid {
+      flex: 1;
+      gap: 18px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+    .point-card { padding: 18px 20px; gap: 10px; }
+    .point-title { font-size: 16.5px; }
+    .point-desc {
+      font-size: 13.5px;
+      line-height: 1.58;
+      gap: 9px;
+      flex: 1;
+      justify-content: space-evenly;
+    }
+    .sub-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sub-1 { background: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3; }
+    .sub-2 { background: #F0F9FF; color: #0284C7; border: 1px solid #BAE6FD; }
+    .sub-3 { background: #FEFCE8; color: #B45309; border: 1px solid #FDE047; }
+    .kw {
+      font-weight: 800;
+      color: #1E293B;
+      text-decoration: underline;
+      text-decoration-color: rgba(251, 146, 60, 0.55);
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: none;
+    }
+    @media (max-width: 760px), print {
+      .card-canvas { padding: 32px 34px; }
+      .title-br-a4 { display: block; }
+      .title-row { max-width: 480px; margin-bottom: 10px; }
+      .main-title { font-size: 24.5px; }
+      .definition-box { padding: 12px 18px; margin-bottom: 12px; }
+      .def-text { font-size: 13.5px; }
+      .points-grid { gap: 12px; margin-bottom: 12px; }
+      .point-card { flex: 1; padding: 15px 18px; gap: 8px; }
+      .point-title { font-size: 15.5px; }
+      .point-desc { font-size: 13px; line-height: 1.52; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-canvas theme-peach layout-2 ">
+    <!-- 背景流動極光與 3D 浮雕裝飾層 (依卡片編號自動變奏配色與構圖) -->
+    <div class="bg-gradient-mesh">
+      <div class="mesh-glow-1"></div>
+      <div class="mesh-glow-2"></div>
+      <div class="mesh-glow-3"></div>
+      <div class="geo-3d shape-donut pos-tr"></div>
+      <div class="geo-3d shape-sphere pos-bl"></div>
+      <div class="geo-3d shape-pill pos-mr"></div>
+      <div class="geo-3d shape-mini pos-br"></div>
+      <div class="geo-3d shape-bubble pos-b1"></div>
+      <div class="geo-3d shape-bubble pos-b2"></div>
+    </div>
+
+    <!-- 前景資訊層 (保留右上角開闊視野，不放非文字方塊) -->
+    <div class="content-container">
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">AI 基礎與本地部署</span>
+          <span class="tag topic-tag">Dense</span>
+          <span class="tag topic-tag">MoE激活參數</span>
+          <span class="tag topic-tag">Edge等效運算</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">AI 模型架構解密：<span class="title-br-a4"></span>標準 4B vs. A3B vs. E4B</h2>
+        </div>
+      </div>
+
+      <!-- 核心定義卡片 -->
+      <div class="definition-box">
+        <div class="def-icon-box">💡</div>
+        <div class="def-text">
+          <span class="def-label">核心定義：</span>
+          <span class="def-body"><strong>「A」與「E」</strong>是用來描述「<strong>實際運算負荷</strong>」的標記：同樣叫 4B/3B 級距，決定了大腦是全員上陣、專家輪流值班，還是靠查表省力計算。</span>
+        </div>
+      </div>
+
+      <!-- 核心內容區 (自動對應並列卡片或果凍表格) -->
+      <div class="points-grid">
+        <div class="point-card point-1">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5" fill="#FECDD3"/><rect x="13" y="4" width="7" height="7" rx="1.5" fill="#FECDD3"/><rect x="4" y="13" width="7" height="7" rx="1.5" fill="#FECDD3"/><rect x="13" y="13" width="7" height="7" rx="1.5" fill="#FECDD3"/></svg></span>
+    1. 標準 4B（Dense 稠密）
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-1">核心意義</span><span class="bullet-text">40 億參數「<span class="kw">全員全天候在線</span>」，每次回答問題每個神經元都要參與計算。</span></p>
+    <p><span class="sub-pill sub-2">白話比喻</span><span class="bullet-text">一間 <span class="kw">4 人精實工作室</span>，每次接到案子就 4 個人一起開會討論、共同完成。</span></p>
+    <p><span class="sub-pill sub-3">硬體影響</span><span class="bullet-text">結構單純穩定，<span class="kw">記憶體與運算成正比</span>（裝得下就能跑，約 3～4 GB）。</span></p>
+  </div>
+</div>
+        <div class="point-card point-2">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" fill="#BAE6FD" fill-opacity="0.6"/><circle cx="12" cy="12" r="3" fill="#3C3C3D"/></svg></span>
+    2. A3B（Active / MoE）
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-1">核心意義</span><span class="bullet-text">如 35B-A3B 代表總量 350 億，但每次產字<span class="kw">只實際啟動 3B 專家</span>。</span></p>
+    <p><span class="sub-pill sub-2">白話比喻</span><span class="bullet-text">35 位專家的<span class="kw">顧問公司</span>，每次只挑最懂該領域的 3 位輪流上場解答。</span></p>
+    <p><span class="sub-pill sub-3">硬體影響</span><span class="bullet-text">打字<span class="kw">像 3B 一樣飛快</span>，但專家需先待命，<span class="kw">記憶體仍須裝下總量 35B</span>。</span></p>
+  </div>
+</div>
+        <div class="point-card point-3">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5a2.5 2.5 0 0 1 0-5H20" fill="#FEF08A" fill-opacity="0.65"/></svg></span>
+    3. E4B（Effective / Edge）
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-1">核心意義</span><span class="bullet-text">總參數較大（如 7B～8B），但架構優化將數學運算壓在 <span class="kw">4B 等級</span>。</span></p>
+    <p><span class="sub-pill sub-2">白話比喻</span><span class="bullet-text">隨身帶一本<span class="kw">厚重大辭典</span>（查表層分離），多數詞彙直接翻查不用硬算。</span></p>
+    <p><span class="sub-pill sub-3">硬體影響</span><span class="bullet-text">專為筆電與手機設計，<span class="kw">算力負擔輕又省電</span>，依實際大小配置儲存空間。</span></p>
+  </div>
+</div>
+      </div>
+
+      <!-- 底部口訣與頁尾 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span class="formula-label">✨ 實踐口訣：</span>
+          <span class="formula-highlight"><span class="keep-phrase">純數字全員在線、</span><span class="keep-phrase">帶 A 專家輪流值班、</span><span class="keep-phrase">帶 E 輕量查表動腦！</span></span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #11</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

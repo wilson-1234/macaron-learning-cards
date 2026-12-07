@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學習圖卡自動化工作流：三階段流程與核心原理 - 學習圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../templates/macaron-style.css">
+  <style>
+    .title-br-a4 {
+      display: none;
+    }
+    .icon-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-canvas {
+      padding: 28px 42px;
+    }
+    .header-tags {
+      margin-bottom: 6px;
+    }
+    .title-row {
+      margin-bottom: 8px;
+      max-width: 88%;
+    }
+    .main-title {
+      font-size: 27px;
+    }
+    .definition-box {
+      padding: 10px 18px;
+      margin-bottom: 12px;
+    }
+    .def-text {
+      font-size: 13.8px;
+      line-height: 1.5;
+    }
+    /* 上三下二 (下排 1:2 比例對齊上方 3 欄) */
+    .points-grid {
+      flex: 1;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 13px;
+      margin-bottom: 12px;
+      align-items: stretch;
+    }
+    .point-card {
+      padding: 14px 16px;
+      gap: 7px;
+    }
+    .point-title {
+      font-size: 15.2px;
+    }
+    .point-desc {
+      font-size: 12.4px;
+      line-height: 1.5;
+      gap: 6px;
+      flex: 1;
+      justify-content: space-evenly;
+    }
+    /* 下排左側：第 4 點佔 1 欄 */
+    .point-4 {
+      grid-column: 1 / 2;
+    }
+    /* 下排右側：第 5 點佔 2 欄 (與第 4 點呈 1:2 比例) */
+    .point-5 {
+      grid-column: 2 / 4;
+      border-top: 6px solid;
+      border-image: linear-gradient(90deg, #38BDF8, #BAE6FD) 1;
+    }
+
+    /* 多色小標題膠囊 + 懸掛對齊 */
+    .sub-pill {
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sub-flow { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+    .sub-prin { background: #FEFCE8; color: #B45309; border: 1px solid #FDE047; }
+    .sub-py   { background: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD; }
+    .sub-css  { background: #F5F3FF; color: #7C3AED; border: 1px solid #DDD6FE; }
+    .sub-art  { background: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3; }
+
+    .kw {
+      font-weight: 800;
+      color: #1E293B;
+      text-decoration: underline;
+      text-decoration-color: rgba(16, 185, 129, 0.45);
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: none;
+    }
+    .point-5 .kw {
+      text-decoration-color: rgba(56, 189, 248, 0.5);
+    }
+
+    @media (max-width: 760px), print {
+      .card-canvas {
+        padding: 26px 32px;
+      }
+      .title-br-a4 {
+        display: block;
+      }
+      .title-row {
+        max-width: 480px;
+        margin-bottom: 8px;
+      }
+      .main-title {
+        font-size: 23px;
+        line-height: 1.26;
+      }
+      .definition-box {
+        padding: 10px 16px;
+        margin-bottom: 10px;
+      }
+      .def-text {
+        font-size: 12.8px;
+        line-height: 1.48;
+      }
+      .points-grid {
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .point-card {
+        padding: 10px 15px;
+        gap: 4px;
+      }
+      .point-title {
+        font-size: 14.2px;
+      }
+      .point-desc {
+        font-size: 11.8px;
+        line-height: 1.44;
+        gap: 3px;
+        flex: none;
+        justify-content: flex-start;
+      }
+      .sub-pill {
+        font-size: 10px;
+        padding: 1.5px 6px;
+      }
+      .footer-bar {
+        padding: 10px 18px;
+      }
+      .formula-box {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-canvas theme-lemon layout-4">
+    <!-- 背景流動極光與 3D 浮雕裝飾層 -->
+    <div class="bg-gradient-mesh">
+      <div class="mesh-glow-1"></div>
+      <div class="mesh-glow-2"></div>
+      <div class="mesh-glow-3"></div>
+      <div class="geo-3d shape-cube pos-tr"></div>
+      <div class="geo-3d shape-donut pos-ml"></div>
+      <div class="geo-3d shape-pill pos-br"></div>
+      <div class="geo-3d shape-mini pos-bl"></div>
+      <div class="geo-3d shape-bubble pos-b1"></div>
+      <div class="geo-3d shape-bubble pos-b2"></div>
+    </div>
+
+    <!-- 前景資訊層 (保留右上角開闊視野) -->
+    <div class="content-container">
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">系統架構與工作流</span>
+          <span class="tag topic-tag">三階段門禁</span>
+          <span class="tag topic-tag">響應式雙模版</span>
+          <span class="tag topic-tag">初學者技術解析</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">學習圖卡自動化工作流：<span class="title-br-a4"></span>三階段流程與核心原理</h2>
+        </div>
+      </div>
+
+      <!-- 核心定義卡片 -->
+      <div class="definition-box">
+        <div class="def-icon-box">💡</div>
+        <div class="def-text">
+          <span class="def-label">核心定義：</span>
+          <span class="def-body">本工作流以<strong>「三階段門禁把關」</strong>為骨架，透過純標準庫 Python 與<strong>「響應式雙模版 CSS」</strong>，將跨領域筆記穩定轉化為風格統一、細節嚴謹的橫式簡報與 A4 直式圖卡。</span>
+        </div>
+      </div>
+
+      <!-- 上排 3 張階段卡 + 下排 1:2 (第4點左、第5點右) -->
+      <div class="points-grid">
+        <div class="point-card point-1">
+          <div class="point-title">
+            <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" fill="#A7F3D0" fill-opacity="0.5"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg></span>
+            1. 階段 1：查證與結構化
+          </div>
+          <div class="point-desc">
+            <p><span class="sub-pill sub-flow">流程</span><span class="bullet-text">資料不足時<span class="kw">主動上網查證</span>，依內容自然拆解要點或表格（不硬湊 3 點），確認後放行。</span></p>
+            <p><span class="sub-pill sub-prin">原理</span><span class="bullet-text">先做<span class="kw">資訊降噪</span>與結構提煉，避免未經整理的長文直接進版面導致擁擠爆版。</span></p>
+          </div>
+        </div>
+
+        <div class="point-card point-2">
+          <div class="point-title">
+            <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3" fill="#FEF08A" fill-opacity="0.55"/><line x1="8" y1="20" x2="16" y2="20"/></svg></span>
+            2. 階段 2：雙模版渲染
+          </div>
+          <div class="point-desc">
+            <p><span class="sub-pill sub-flow">流程</span><span class="bullet-text">執行 build_html.py 自動解析卡片或表格，依編號<span class="kw">輪替口味與構圖</span>，預覽確認。</span></p>
+            <p><span class="sub-pill sub-prin">原理</span><span class="bullet-text">用 CSS 變數與彈性網格實現「<span class="kw">風格統一、每張不撞衫</span>」，支援多項客製選項。</span></p>
+          </div>
+        </div>
+
+        <div class="point-card point-3">
+          <div class="point-title">
+            <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3" fill="#FED7AA" fill-opacity="0.55"/><circle cx="10" cy="9" r="1.5" fill="#3C3C3D"/><path d="M5 17l4.5-4.5 3.5 3.5 2.5-2.5L19 17"/></svg></span>
+            3. 階段 3：高畫質導出
+          </div>
+          <div class="point-desc">
+            <p><span class="sub-pill sub-flow">流程</span><span class="bullet-text">export_png.py 預設產出 A4 直式 2x PNG，完成後主動詢問是否加選 <span class="kw">--landscape</span>。</span></p>
+            <p><span class="sub-pill sub-prin">原理</span><span class="bullet-text">無頭瀏覽器以 <span class="kw">scale=2</span> 截圖保字體銳利，並用 @media 自動切換直／橫版型。</span></p>
+          </div>
+        </div>
+
+        <div class="point-card point-4">
+          <div class="point-title">
+            <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z" fill="#BAE6FD" fill-opacity="0.55"/></svg></span>
+            4. 底層治理：職責分離
+          </div>
+          <div class="point-desc">
+            <p><span class="sub-pill sub-flow">流程</span><span class="bullet-text">AGENTS.md 控管<span class="kw">門禁與選項</span>；SKILL.md 專責視覺與防斷句。</span></p>
+            <p><span class="sub-pill sub-prin">原理</span><span class="bullet-text">將流程與視覺<span class="kw">解耦</span>，擴充手繪風時無需重寫工作流。</span></p>
+          </div>
+        </div>
+
+        <div class="point-card point-5">
+          <div class="point-title">
+            <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" fill="#DDD6FE" fill-opacity="0.6"/></svg></span>
+            5. 幕後技術小百科（初學者版）
+          </div>
+          <div class="point-desc">
+            <p><span class="sub-pill sub-py">為何用 Python</span><span class="bullet-text">語法像英文一樣直觀，且只用<span class="kw">內建標準庫</span>就能讀筆記並自動呼叫截圖。</span></p>
+            <p><span class="sub-pill sub-css">CSS 與 SVG</span><span class="bullet-text">CSS 像網頁的「<span class="kw">化妝師</span>」負責配色與直橫排版；SVG 是數學算式畫的「<span class="kw">向量圖</span>」，放大絕不模糊。</span></p>
+            <p><span class="sub-pill sub-art">馬卡龍插圖</span><span class="bullet-text">用 CSS 的「<span class="kw">多層漸層＋內外陰影</span>」捏出 3D 果凍球，再搭配 SVG 圖示或 assets 貼紙組合而成。</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 底部口訣與頁尾 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span class="formula-label">✨ 實踐口訣：</span>
+          <span class="formula-highlight"><span class="keep-phrase">資料先提煉、</span><span class="keep-phrase">雙模版變奏、</span><span class="keep-phrase">無頭高解析、</span><span class="keep-phrase">流程技能解耦！</span></span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #09</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

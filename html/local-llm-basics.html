@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>本地 AI 模型入門：幾 B 硬體需求與檔名速查 - 學習圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../templates/macaron-style.css">
+  <style>
+    .title-br-a4 { display: none; }
+    .sweet-row td { background: rgba(255, 240, 246, 0.58) !important; }
+    .bg-illus {
+      position: absolute;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.42;
+      filter: drop-shadow(0 12px 20px rgba(148, 163, 184, 0.25));
+    }
+    .illus-tr { top: -24px; right: -16px; width: 210px; transform: rotate(8deg); }
+    .illus-bl { bottom: -28px; left: -24px; width: 185px; transform: rotate(-12deg); }
+    .illus-br { bottom: 26px; right: -22px; width: 155px; transform: rotate(15deg); opacity: 0.36; }
+    @media (max-width: 760px), print {
+      .title-br-a4 { display: block; }
+      .illus-tr { top: -18px; right: -14px; width: 175px; }
+      .illus-bl { bottom: -20px; left: -18px; width: 165px; }
+      .illus-br { bottom: 32px; right: -18px; width: 135px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-canvas theme-strawberry layout-1 has-table">
+    <!-- 背景流動極光與馬卡龍插圖素材層 (取代重複的幾何圖形) -->
+    <div class="bg-gradient-mesh">
+      <div class="mesh-glow-1"></div>
+      <div class="mesh-glow-2"></div>
+      <div class="mesh-glow-3"></div>
+      <img class="bg-illus illus-tr" src="../assets/macaron-illustrations/image12.png" alt="">
+      <img class="bg-illus illus-bl" src="../assets/macaron-illustrations/image8.png" alt="">
+      <img class="bg-illus illus-br" src="../assets/macaron-illustrations/image35.png" alt="">
+    </div>
+
+    <!-- 前景資訊層 (保留右上角開闊視野，不放非文字方塊) -->
+    <div class="content-container">
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">AI 基礎與本地部署</span>
+          <span class="tag topic-tag">參數規模</span>
+          <span class="tag topic-tag">硬體門檻</span>
+          <span class="tag topic-tag">量化與GGUF</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">本地 AI 模型入門：<span class="title-br-a4"></span>幾 B 硬體需求與檔名速查</h2>
+        </div>
+      </div>
+
+      <!-- 核心定義卡片 -->
+      <div class="definition-box">
+        <div class="def-icon-box">💡</div>
+        <div class="def-text">
+          <span class="def-label">核心定義：</span>
+          <span class="def-body"><strong>「4B」</strong>代表 <strong>40 億個參數</strong>（數位大腦的經驗突觸）；參數越多理解力越強，但必須<strong>全部載入</strong> RAM 或顯卡 VRAM 才能運行。</span>
+        </div>
+      </div>
+
+      <!-- 核心內容區 (自動對應並列卡片或果凍表格) -->
+      <div class="jelly-table-wrap">
+  <table class="jelly-table">
+    <thead><tr><th>模型大小</th><th>代表模型舉例</th><th>所需記憶體</th><th>適合運行設備</th><th>特點與定位</th></tr></thead>
+    <tbody><tr><td><span class="tier-pill tier-1">0.5B ~ 1.5B</span></td><td>Qwen2.5-1.5B</td><td>約 1 ~ 2 GB</td><td>手機、樹莓派、老舊電腦</td><td>極速省電，適合簡單分類與關鍵字提取</td></tr><tr class="sweet-row"><td><span class="tier-pill tier-2">3B ~ 4B</span></td><td><strong>Qwen3-4B</strong></td><td><strong>約 3 ~ 5 GB</strong></td><td><strong>一般筆電、辦公電腦</strong></td><td><strong>黃金甜點級</strong>：CPU 也能順跑、媲美早期 7B+</td></tr><tr><td><span class="tier-pill tier-3">7B ~ 8B</span></td><td>Llama-3-8B</td><td>約 6 ~ 10 GB</td><td>中階獨顯 (12G) 或 16G 筆電</td><td>開源社群最主流規格，綜合能力全面</td></tr><tr><td><span class="tier-pill tier-4">14B ~ 32B</span></td><td>Qwen2.5-14B / 32B</td><td>約 12 ~ 24 GB</td><td>高階電競電腦、工作站</td><td>接近商用級 AI，邏輯與長文本極強</td></tr><tr><td><span class="tier-pill tier-5">70B+</span></td><td>Llama-3-70B</td><td>約 45 ~ 80 GB+</td><td>伺服器、多顯卡平台</td><td>頂級開源智慧，單張家用顯卡難運行</td></tr></tbody>
+  </table>
+</div>
+      <div class="insights-strip">
+  <div class="insight-item">
+  <span class="ins-badge ins-1">Instruct / Thinking</span>
+  <span class="ins-text">Instruct 主打對話問答；Thinking 內建思維鏈，回答前先深度推理。</span>
+</div>
+  <div class="insight-item">
+  <span class="ins-badge ins-2">Q4_K_M</span>
+  <span class="ins-text"><strong>4-bit 量化壓縮</strong>（4B 從 8GB 縮至 2.5GB），大幅省記憶體且幾乎不損智商，性價比最高。</span>
+</div>
+  <div class="insight-item">
+  <span class="ins-badge ins-3">GGUF</span>
+  <span class="ins-text">本地推論軟體（LM Studio、Ollama、llama.cpp）通用的單檔封裝格式。</span>
+</div>
+</div>
+
+      <!-- 底部口訣與頁尾 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span class="formula-label">✨ 實踐口訣：</span>
+          <span class="formula-highlight"><span class="keep-phrase">一般筆電挑 4B、</span><span class="keep-phrase">量化首選 Q4_K_M、</span><span class="keep-phrase">要聊天選 Instruct、</span><span class="keep-phrase">解題選 Thinking！</span></span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #10</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

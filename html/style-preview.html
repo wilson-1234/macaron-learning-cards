@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>風格預覽展示 - 番茄工作法</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* 全域基底樣式 */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      background-color: #333;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      padding: 40px 20px;
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .preview-header {
+      color: #fff;
+      text-align: center;
+      max-width: 800px;
+    }
+    .preview-header h1 {
+      font-size: 32px;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    .preview-header p {
+      font-size: 16px;
+      color: #ccc;
+      line-height: 1.6;
+    }
+
+    .style-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 1280px;
+    }
+    .style-title-badge {
+      background: #fff;
+      padding: 8px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* 橫式 16:9 卡片容器 (預設為 1280x720 以便在螢幕適當縮放預覽，實際等比對應 1920x1080) */
+    .card-canvas {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      padding: 40px 48px;
+      border-radius: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      transition: transform 0.2s ease;
+    }
+
+    /* 頂部資訊列 */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .tags-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .main-title {
+      font-size: 32px;
+      font-weight: 900;
+      margin-top: 10px;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+    }
+
+    /* 核心一句話定義 */
+    .definition-box {
+      border-radius: 20px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 14px 0;
+    }
+    .def-icon {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+    .def-text {
+      font-size: 16px;
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    /* 三大要點網格 (橫式 3 欄排列) */
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+    .point-card {
+      border-radius: 22px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .point-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .point-body {
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .point-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 4px;
+    }
+
+    /* 底部口訣與頁腳 */
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 16px;
+      padding: 12px 20px;
+    }
+    .formula-text {
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-mark {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.7;
+    }
+
+    /* =========================================================
+       風格 A：日系溫暖奶油風 (Warm Oat & Peach)
+       特色：燕麥米白底、奶茶/蜜桃粉暖色調、柔和貼紙邊框
+       ========================================================= */
+    .style-a {
+      background-color: #FAF6F0;
+      border: 4px solid #4A3E3D;
+      color: #3C302F;
+    }
+    .style-a .tag {
+      background: #E8D8C8;
+      color: #5A4745;
+    }
+    .style-a .category-tag {
+      background: #F4A261;
+      color: #fff;
+    }
+    .style-a .definition-box {
+      background: #FFFDF9;
+      border: 2px solid #D9C3B0;
+      box-shadow: 0 4px 0 #D9C3B0;
+    }
+    .style-a .point-card {
+      background: #FFFDF9;
+      border: 2.5px solid #4A3E3D;
+      box-shadow: 4px 4px 0px #4A3E3D;
+    }
+    .style-a .point-1 { background: #FFF5F2; }
+    .style-a .point-2 { background: #FEF9E7; }
+    .style-a .point-3 { background: #F0F7F4; }
+    .style-a .point-badge {
+      background: #EAD5C3;
+      color: #4A3E3D;
+    }
+    .style-a .card-footer {
+      background: #EFE4D6;
+      border: 2px dashed #B89E89;
+    }
+    .style-a .formula-text {
+      color: #D35400;
+    }
+
+    /* =========================================================
+       風格 B：清新馬卡龍冰淇淋風 (Macaron Pastel)
+       特色：粉藍/薄荷綠底、雙層果凍微陰影、輕快甜美
+       ========================================================= */
+    .style-b {
+      background: linear-gradient(135deg, #F0F8FF 0%, #FFF5F7 100%);
+      border: 4px solid #7389AE;
+      color: #2D3748;
+    }
+    .style-b .tag {
+      background: #E2E8F0;
+      color: #4A5568;
+    }
+    .style-b .category-tag {
+      background: #5EEAD4;
+      color: #0F766E;
+    }
+    .style-b .definition-box {
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #CBD5E1;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 6px 16px rgba(115, 137, 174, 0.12);
+    }
+    .style-b .point-card {
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      box-shadow: 0 8px 20px rgba(160, 174, 192, 0.2);
+    }
+    .style-b .point-1 { border-top: 6px solid #F472B6; }
+    .style-b .point-2 { border-top: 6px solid #60A5FA; }
+    .style-b .point-3 { border-top: 6px solid #34D399; }
+    .style-b .point-badge {
+      background: #F1F5F9;
+      color: #64748B;
+    }
+    .style-b .card-footer {
+      background: rgba(255, 255, 255, 0.85);
+      border: 2px solid #E2E8F0;
+    }
+    .style-b .formula-text {
+      color: #DB2777;
+    }
+
+    /* =========================================================
+       風格 C：復古美式童趣風 (Chubby Retro Comic)
+       特色：奶油米黃、粗黑線、高飽和俏皮撞色、貼紙感強烈
+       ========================================================= */
+    .style-c {
+      background-color: #FFF9E6;
+      border: 4px solid #1A1A1A;
+      color: #1A1A1A;
+    }
+    .style-c .tag {
+      background: #FFE066;
+      color: #1A1A1A;
+      border: 1.5px solid #1A1A1A;
+    }
+    .style-c .category-tag {
+      background: #FF6B6B;
+      color: #fff;
+      border: 1.5px solid #1A1A1A;
+    }
+    .style-c .definition-box {
+      background: #FFFFFF;
+      border: 3px solid #1A1A1A;
+      box-shadow: 4px 4px 0px #1A1A1A;
+    }
+    .style-c .point-card {
+      border: 3px solid #1A1A1A;
+      box-shadow: 5px 5px 0px #1A1A1A;
+    }
+    .style-c .point-1 { background: #FFD166; }
+    .style-c .point-2 { background: #06D6A0; }
+    .style-c .point-3 { background: #118AB2; color: #fff; }
+    .style-c .point-3 .point-body { color: #F0FDF4; }
+    .style-c .point-badge {
+      background: #1A1A1A;
+      color: #fff;
+    }
+    .style-c .card-footer {
+      background: #FFD166;
+      border: 3px solid #1A1A1A;
+      box-shadow: 3px 3px 0px #1A1A1A;
+    }
+    .style-c .formula-text {
+      color: #D90429;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-header">
+    <h1>🎨 簡約可愛風圖卡 — 3 款視覺風格展示</h1>
+    <p>以下展示同一篇筆記《番茄工作法》在 3 種不同配色與質感的「橫式簡報瀏覽模式 (16:9)」效果。<br>請審閱哪一款最符合您心目中的學習圖卡風格！</p>
+  </div>
+
+  <!-- 選項 A：日系溫暖奶油風 -->
+  <div class="style-section">
+    <div class="style-title-badge">
+      <span>🍞 選項 A：日系溫暖奶油風 (Warm Oat & Peach)</span>
+      <span style="font-weight: normal; font-size: 14px; color: #666;">— 柔和溫暖、燕麥奶底色、咖啡色細線貼紙質感</span>
+    </div>
+    <div class="card-canvas style-a">
+      <div class="card-header">
+        <div>
+          <div class="tags-group">
+            <span class="tag category-tag">思維與自我提升</span>
+            <span class="tag">時間管理</span>
+            <span class="tag">心流機制</span>
+          </div>
+          <h2 class="main-title">番茄工作法：為什麼25分鐘能拯救專注力？</h2>
+        </div>
+        <div style="font-size: 38px;">🍅</div>
+      </div>
+
+      <div class="definition-box">
+        <div class="def-icon">💡</div>
+        <div class="def-text">
+          <strong>核心定義：</strong>番茄工作法不是把時間切碎，而是利用「大腦對短期任務的耐受度」，把龐大心理負擔拆解為<strong>「衝刺 25 分鐘 + 休息 5 分鐘」</strong>的低阻力循環。
+        </div>
+      </div>
+
+      <div class="points-grid">
+        <div class="point-card point-1">
+          <div class="point-head"><span>🚀</span> 1. 突破「啟動阻力」</div>
+          <div class="point-body">
+            <p><span class="point-badge">原理</span>大腦天生抗拒龐大模糊目標。</p>
+            <p><span class="point-badge">解法</span>告訴自己「只專注25分鐘」，心理防禦解除，瞬間跨越第一步。</p>
+          </div>
+        </div>
+        <div class="point-card point-2">
+          <div class="point-head"><span>🔋</span> 2. 避免「注意力疲乏」</div>
+          <div class="point-body">
+            <p><span class="point-badge">原理</span>前額葉深度專注極限約25分鐘。</p>
+            <p><span class="point-badge">解法</span>強制休息5分鐘重置網絡，避免精神在半途中耗竭透支。</p>
+          </div>
+        </div>
+        <div class="point-card point-3">
+          <div class="point-head"><span>🎯</span> 3. 製造「心理閉環」</div>
+          <div class="point-body">
+            <p><span class="point-badge">原理</span>未完成的事持續佔用工作記憶。</p>
+            <p><span class="point-badge">解法</span>每打勾一顆番茄就釋放多巴胺，用即時可視化成就感維持慣性。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="formula-text">
+          <span>✨ 記憶口訣：</span>
+          <span>只盯計時器、雜念先寫下、鈴響立刻停、四顆大休息！</span>
+        </div>
+        <div class="brand-mark">MINIMALIST CUTE CARD #01</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 選項 B：清新馬卡龍冰淇淋風 -->
+  <div class="style-section">
+    <div class="style-title-badge">
+      <span>🍨 選項 B：清新馬卡龍冰淇淋風 (Macaron Pastel)</span>
+      <span style="font-weight: normal; font-size: 14px; color: #666;">— 清爽明亮、粉彩漸層、微陰影果凍感</span>
+    </div>
+    <div class="card-canvas style-b">
+      <div class="card-header">
+        <div>
+          <div class="tags-group">
+            <span class="tag category-tag">思維與自我提升</span>
+            <span class="tag">時間管理</span>
+            <span class="tag">心流機制</span>
+          </div>
+          <h2 class="main-title">番茄工作法：為什麼25分鐘能拯救專注力？</h2>
+        </div>
+        <div style="font-size: 38px;">⏱️</div>
+      </div>
+
+      <div class="definition-box">
+        <div class="def-icon">💡</div>
+        <div class="def-text">
+          <strong>核心定義：</strong>番茄工作法不是把時間切碎，而是利用「大腦對短期任務的耐受度」，把龐大心理負擔拆解為<strong>「衝刺 25 分鐘 + 休息 5 分鐘」</strong>的低阻力循環。
+        </div>
+      </div>
+
+      <div class="points-grid">
+        <div class="point-card point-1">
+          <div class="point-head"><span>🚀</span> 1. 突破「啟動阻力」</div>
+          <div class="point-body">
+            <p><span class="point-badge">原理</span>大腦天生抗拒龐大模糊目標。</p>
+            <p><span class="point-badge">解法</span>告訴自己「只專注25分鐘」，心理防禦解除，瞬間跨越第一步。</p>
+          </div>
+        </div>
+        <div class="point-card point-2">
+          <div class="point-head"><span>🔋</span> 2. 避免「注意力疲乏」</div>
+          <div class="point-body">
+            <p><span class="point-badge">原理</span>前額葉深度專注極限約25分鐘。</p>
+            <p><span class="point-badge">解法</span>強制休息5分鐘重置網絡，避免精神在半途中耗竭透支。</p>
+          </div>
+        </div>
+        <div class="point-card point-3">
+          <div class="point-head"><span>🎯</span> 3. 製造「心理閉環」</div>
+          <div class="point-body">
+            <p><span class="point-badge">原理</span>未完成的事持續佔用工作記憶。</p>
+            <p><span class="point-badge">解法</span>每打勾一顆番茄就釋放多巴胺，用即時可視化成就感維持慣性。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="formula-text">
+          <span>✨ 記憶口訣：</span>
+          <span>只盯計時器、雜念先寫下、鈴響立刻停、四顆大休息！</span>
+        </div>
+        <div class="brand-mark">MINIMALIST CUTE CARD #01</div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 選項 C：復古美式童趣風 -->
+  <div class="style-section">
+    <div class="style-title-badge">
+      <span>🎨 選項 C：復古美式童趣風 (Chubby Retro Comic)</span>
+      <span style="font-weight: normal; font-size: 14px; color: #666;">— 粗黑實線、立體硬陰影、活潑撞色、美漫貼紙風</span>
+    </div>
+    <div class="card-canvas style-c">
+      <div class="card-header">
+        <div>
+          <div class="tags-group">
+            <span class="tag category-tag">思維與自我提升</span>
+            <span class="tag">時間管理</span>
+            <span class="tag">心流機制</span>
+          </div>
+          <h2 class="main-title">番茄工作法：為什麼25分鐘能拯救專注力？</h2>
+        </div>
+        <div style="font-size: 38px;">🍅</div>
+      </div>
+
+      <div class="definition-box">
+        <div class="def-icon">💡</div>
+        <div class="def-text">
+          <strong>核心定義：</strong>番茄工作法不是把時間切碎，而是利用「大腦對短期任務的耐受度」，把龐大心理負擔拆解為<strong>「衝刺 25 分鐘 + 休息 5 分鐘」</strong>的低阻力循環。
+        </div>
+      </div>
+
+      <div class="points-grid">
+        <div class="point-card point-1">
+          <div class="point-head"><span>🚀</span> 1. 突破「啟動阻力」</div>
+          <div class="point-body">
+            <p><span class="point-badge">原理</span>大腦天生抗拒龐大模糊目標。</p>
+            <p><span class="point-badge">解法</span>告訴自己「只專注25分鐘」，心理防禦解除，瞬間跨越第一步。</p>
+          </div>
+        </div>
+        <div class="point-card point-2">
+          <div class="point-head"><span>🔋</span> 2. 避免「注意力疲乏」</div>
+          <div class="point-body">
+            <p><span class="point-badge">原理</span>前額葉深度專注極限約25分鐘。</p>
+            <p><span class="point-badge">解法</span>強制休息5分鐘重置網絡，避免精神在半途中耗竭透支。</p>
+          </div>
+        </div>
+        <div class="point-card point-3">
+          <div class="point-head"><span>🎯</span> 3. 製造「心理閉環」</div>
+          <div class="point-body">
+            <p><span class="point-badge">原理</span>未完成的事持續佔用工作記憶。</p>
+            <p><span class="point-badge">解法</span>每打勾一顆番茄就釋放多巴胺，用即時可視化成就感維持慣性。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <div class="formula-text">
+          <span>✨ 記憶口訣：</span>
+          <span>只盯計時器、雜念先寫下、鈴響立刻停、四顆大休息！</span>
+        </div>
+        <div class="brand-mark">MINIMALIST CUTE CARD #01</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

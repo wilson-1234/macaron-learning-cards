@@ -1,0 +1,781 @@
+/* ==========================================================================
+   清新馬卡龍極光果凍風 (3D Glass Jelly + Aurora Mesh Glow)
+   支援 4 種馬卡龍口味變奏 (theme-*) 與 4 套 3D 幾何構圖 (layout-*)
+   雙模版響應式：
+   1. 預設 (寬螢幕 >= 761px)：16:9 電腦橫式簡報瀏覽模式
+   2. 窄螢幕 / 列印 / PNG 導出 (<= 760px 或 @media print)：A4 直式圖卡模式
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #1E232A;
+  font-family: 'Zen Maru Gothic', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  padding: 40px 20px;
+  color: #3C3C3D;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+/* =========================================================
+   馬卡龍口味配色變數 (4 組同系列粉彩變奏)
+   ========================================================= */
+
+/* 1. 草莓薄荷 (經典粉綠紫) */
+.theme-strawberry {
+  --canvas-bg: linear-gradient(135deg, #FFF0F6 0%, #F0FDF4 35%, #E6FFFB 65%, #F9F0FF 100%);
+  --glow-1: radial-gradient(circle, rgba(255, 182, 219, 0.65) 0%, rgba(255, 216, 238, 0) 70%);
+  --glow-2: radial-gradient(circle, rgba(142, 234, 222, 0.65) 0%, rgba(178, 230, 230, 0) 70%);
+  --glow-3: radial-gradient(circle, rgba(211, 188, 255, 0.5) 0%, rgba(239, 219, 255, 0) 70%);
+  --jelly-a-bg: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FFD6EB 25%, #FF85C0 60%, #B37FEB 95%);
+  --jelly-a-shadow: 0 16px 32px rgba(235, 47, 150, 0.25), inset -8px -8px 16px rgba(114, 46, 209, 0.35);
+  --jelly-b-bg: linear-gradient(135deg, #FFFFFF 0%, #B2E6E6 40%, #36CFC9 100%);
+  --jelly-b-shadow: 0 14px 28px rgba(19, 194, 194, 0.25), inset 4px 4px 10px rgba(255, 255, 255, 0.9), inset -4px -4px 10px rgba(0, 109, 117, 0.3);
+  --jelly-c-bg: linear-gradient(145deg, #FFFFFF 0%, #D3ADF7 45%, #9254DE 100%);
+  --jelly-c-shadow: 0 16px 32px rgba(146, 84, 222, 0.25), inset 4px 4px 8px rgba(255, 255, 255, 0.9), inset -4px -4px 8px rgba(83, 29, 171, 0.35);
+  --jelly-d-bg: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FFF566 50%, #FFC53D 100%);
+  --jelly-d-shadow: 0 8px 18px rgba(250, 173, 20, 0.25);
+  --cat-bg: linear-gradient(135deg, #FF85C0 0%, #B37FEB 100%);
+  --cat-shadow: rgba(235, 47, 150, 0.25);
+  --formula-grad: linear-gradient(90deg, #EB2F96 0%, #722ED1 100%);
+}
+
+/* 2. 蜜桃蘇打 (蜜桃橘 × 蘇打藍 × 奶油黃) */
+.theme-peach {
+  --canvas-bg: linear-gradient(135deg, #FFF7ED 0%, #FEFCE8 35%, #F0F9FF 70%, #FFF1F2 100%);
+  --glow-1: radial-gradient(circle, rgba(253, 186, 116, 0.6) 0%, rgba(255, 237, 213, 0) 70%);
+  --glow-2: radial-gradient(circle, rgba(125, 211, 252, 0.6) 0%, rgba(224, 242, 254, 0) 70%);
+  --glow-3: radial-gradient(circle, rgba(253, 224, 71, 0.45) 0%, rgba(254, 249, 195, 0) 70%);
+  --jelly-a-bg: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #FED7AA 28%, #FB923C 65%, #F43F5E 95%);
+  --jelly-a-shadow: 0 16px 32px rgba(249, 115, 22, 0.24), inset -8px -8px 16px rgba(225, 29, 72, 0.28);
+  --jelly-b-bg: linear-gradient(135deg, #FFFFFF 0%, #BAE6FD 40%, #38BDF8 100%);
+  --jelly-b-shadow: 0 14px 28px rgba(56, 189, 248, 0.25), inset 4px 4px 10px rgba(255, 255, 255, 0.9), inset -4px -4px 10px rgba(2, 132, 199, 0.28);
+  --jelly-c-bg: linear-gradient(145deg, #FFFFFF 0%, #FDE047 45%, #F59E0B 100%);
+  --jelly-c-shadow: 0 16px 32px rgba(245, 158, 11, 0.24), inset 4px 4px 8px rgba(255, 255, 255, 0.9), inset -4px -4px 8px rgba(180, 83, 9, 0.28);
+  --jelly-d-bg: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FDA4AF 55%, #FB7185 100%);
+  --jelly-d-shadow: 0 8px 18px rgba(251, 113, 133, 0.25);
+  --cat-bg: linear-gradient(135deg, #FB923C 0%, #F43F5E 100%);
+  --cat-shadow: rgba(249, 115, 22, 0.25);
+  --formula-grad: linear-gradient(90deg, #EA580C 0%, #E11D48 100%);
+}
+
+/* 3. 藍莓優格 (冰河藍 × 薰衣草紫 × 櫻花粉) */
+.theme-blueberry {
+  --canvas-bg: linear-gradient(135deg, #ECFEFF 0%, #EEF2FF 40%, #F5F3FF 75%, #FDF2F8 100%);
+  --glow-1: radial-gradient(circle, rgba(103, 232, 249, 0.55) 0%, rgba(207, 250, 254, 0) 70%);
+  --glow-2: radial-gradient(circle, rgba(167, 139, 250, 0.55) 0%, rgba(237, 233, 254, 0) 70%);
+  --glow-3: radial-gradient(circle, rgba(244, 114, 182, 0.4) 0%, rgba(252, 231, 243, 0) 70%);
+  --jelly-a-bg: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #C7D2FE 28%, #818CF8 65%, #6366F1 95%);
+  --jelly-a-shadow: 0 16px 32px rgba(99, 102, 241, 0.24), inset -8px -8px 16px rgba(67, 56, 202, 0.3);
+  --jelly-b-bg: linear-gradient(135deg, #FFFFFF 0%, #A5F3FC 40%, #22D3EE 100%);
+  --jelly-b-shadow: 0 14px 28px rgba(34, 211, 238, 0.25), inset 4px 4px 10px rgba(255, 255, 255, 0.9), inset -4px -4px 10px rgba(8, 145, 178, 0.28);
+  --jelly-c-bg: linear-gradient(145deg, #FFFFFF 0%, #FBCFE8 45%, #F472B6 100%);
+  --jelly-c-shadow: 0 16px 32px rgba(244, 114, 182, 0.24), inset 4px 4px 8px rgba(255, 255, 255, 0.9), inset -4px -4px 8px rgba(190, 24, 93, 0.28);
+  --jelly-d-bg: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #DDD6FE 55%, #A78BFA 100%);
+  --jelly-d-shadow: 0 8px 18px rgba(139, 92, 246, 0.25);
+  --cat-bg: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+  --cat-shadow: rgba(99, 102, 241, 0.25);
+  --formula-grad: linear-gradient(90deg, #0284C7 0%, #6366F1 100%);
+}
+
+/* 4. 檸檬抹茶 (奶油檸檬 × 抹茶薄荷 × 柔粉橘) */
+.theme-lemon {
+  --canvas-bg: linear-gradient(135deg, #FEFCE8 0%, #ECFDF5 40%, #F0FDF4 75%, #FFF7ED 100%);
+  --glow-1: radial-gradient(circle, rgba(250, 204, 21, 0.5) 0%, rgba(254, 249, 195, 0) 70%);
+  --glow-2: radial-gradient(circle, rgba(110, 231, 183, 0.6) 0%, rgba(209, 250, 229, 0) 70%);
+  --glow-3: radial-gradient(circle, rgba(253, 186, 116, 0.45) 0%, rgba(255, 237, 213, 0) 70%);
+  --jelly-a-bg: radial-gradient(circle at 32% 28%, #FFFFFF 0%, #A7F3D0 30%, #34D399 68%, #059669 95%);
+  --jelly-a-shadow: 0 16px 32px rgba(16, 185, 129, 0.24), inset -8px -8px 16px rgba(4, 120, 87, 0.3);
+  --jelly-b-bg: linear-gradient(135deg, #FFFFFF 0%, #FEF08A 45%, #FACC15 100%);
+  --jelly-b-shadow: 0 14px 28px rgba(234, 179, 8, 0.24), inset 4px 4px 10px rgba(255, 255, 255, 0.9), inset -4px -4px 10px rgba(161, 98, 7, 0.25);
+  --jelly-c-bg: linear-gradient(145deg, #FFFFFF 0%, #FED7AA 45%, #FB923C 100%);
+  --jelly-c-shadow: 0 16px 32px rgba(251, 146, 60, 0.24), inset 4px 4px 8px rgba(255, 255, 255, 0.9), inset -4px -4px 8px rgba(194, 65, 12, 0.28);
+  --jelly-d-bg: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #BAE6FD 55%, #38BDF8 100%);
+  --jelly-d-shadow: 0 8px 18px rgba(56, 189, 248, 0.25);
+  --cat-bg: linear-gradient(135deg, #10B981 0%, #F59E0B 100%);
+  --cat-shadow: rgba(16, 185, 129, 0.25);
+  --formula-grad: linear-gradient(90deg, #059669 0%, #D97706 100%);
+}
+
+/* =========================================================
+   橫式 16:9 電腦簡報畫布 (預設瀏覽模式)
+   ========================================================= */
+.card-canvas {
+  width: 100%;
+  max-width: 1200px;
+  aspect-ratio: 16 / 9;
+  padding: 42px 48px;
+  border-radius: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.45);
+  background: var(--canvas-bg);
+  border: 4px solid #FFFFFF;
+}
+
+/* =========================================================
+   背景流動極光與 3D 浮雕果凍裝飾層
+   ========================================================= */
+.bg-gradient-mesh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.mesh-glow-1 {
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 380px;
+  height: 380px;
+  border-radius: 50%;
+  background: var(--glow-1);
+  filter: blur(40px);
+}
+.mesh-glow-2 {
+  position: absolute;
+  bottom: -60px;
+  left: -60px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: var(--glow-2);
+  filter: blur(45px);
+}
+.mesh-glow-3 {
+  position: absolute;
+  top: 38%;
+  left: 25%;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: var(--glow-3);
+  filter: blur(50px);
+}
+
+/* 3D 果凍幾何元件基礎定義 */
+.geo-3d {
+  position: absolute;
+  z-index: 2;
+}
+
+/* 元件類型：圓球、膠囊、方塊、甜甜圈環、胖水滴、氣泡 */
+.shape-sphere {
+  border-radius: 50%;
+  background: var(--jelly-a-bg);
+  box-shadow: var(--jelly-a-shadow);
+  opacity: 0.72;
+}
+.shape-pill {
+  border-radius: 999px;
+  background: var(--jelly-b-bg);
+  box-shadow: var(--jelly-b-shadow);
+  opacity: 0.68;
+}
+.shape-cube {
+  border-radius: 36px;
+  background: var(--jelly-c-bg);
+  box-shadow: var(--jelly-c-shadow);
+  opacity: 0.65;
+}
+.shape-donut {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 36%, transparent 32%, rgba(255, 255, 255, 0.88) 48%, rgba(255, 255, 255, 0.12) 64%, transparent 74%),
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.22) 33%, rgba(255, 255, 255, 0.26) 56%, rgba(0, 0, 0, 0.04) 80%, rgba(0, 0, 0, 0.24) 99%),
+    radial-gradient(circle at 72% 72%, rgba(255, 255, 255, 0.35) 0%, transparent 45%),
+    var(--jelly-a-bg);
+  box-shadow: inset 6px 6px 14px rgba(255, 255, 255, 0.9), inset -6px -8px 16px rgba(0, 0, 0, 0.15);
+  -webkit-mask: radial-gradient(circle, transparent 33%, #000 35%, #000 98%, transparent 100%);
+  mask: radial-gradient(circle, transparent 33%, #000 35%, #000 98%, transparent 100%);
+  opacity: 0.78;
+  filter: drop-shadow(0 18px 26px rgba(100, 116, 139, 0.28));
+}
+.shape-blob {
+  border-radius: 44% 56% 62% 38% / 48% 42% 58% 52%;
+  background: var(--jelly-b-bg);
+  box-shadow: var(--jelly-b-shadow);
+  opacity: 0.62;
+}
+.shape-mini {
+  border-radius: 50%;
+  background: var(--jelly-d-bg);
+  box-shadow: var(--jelly-d-shadow);
+  opacity: 0.62;
+}
+.shape-bubble {
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #FFFFFF 10%, rgba(255, 255, 255, 0.2) 80%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 14px rgba(148, 163, 184, 0.18);
+  opacity: 0.75;
+}
+
+/* =========================================================
+   4 套不重複邊角構圖位置 (Layouts 1 ~ 4)
+   ========================================================= */
+
+/* 構圖 1：右上大圓球 + 左側斜膠囊 + 右下斜方塊 + 左下小軟糖 */
+.layout-1 .pos-tr { top: -28px; right: -22px; width: 190px; height: 190px; }
+.layout-1 .pos-ml { top: 220px; left: -40px; width: 150px; height: 70px; transform: rotate(32deg); }
+.layout-1 .pos-br { bottom: -25px; right: 30px; width: 135px; height: 135px; transform: rotate(-18deg); }
+.layout-1 .pos-bl { bottom: 20px; left: 20px; width: 65px; height: 65px; }
+.layout-1 .pos-b1 { top: 14%; left: 28%; width: 32px; height: 32px; }
+.layout-1 .pos-b2 { bottom: 20%; right: 34%; width: 24px; height: 24px; }
+
+/* 構圖 2：右上甜甜圈環 + 左下大圓球 + 右中斜膠囊 + 左上氣泡 */
+.layout-2 .pos-tr { top: -36px; right: -30px; width: 200px; height: 200px; }
+.layout-2 .pos-bl { bottom: -45px; left: -35px; width: 175px; height: 175px; }
+.layout-2 .pos-mr { top: 44%; right: -45px; width: 145px; height: 66px; transform: rotate(-28deg); }
+.layout-2 .pos-br { bottom: 18px; right: 110px; width: 58px; height: 58px; }
+.layout-2 .pos-b1 { top: 18%; left: 42%; width: 28px; height: 28px; }
+.layout-2 .pos-b2 { top: 68%; left: 22%; width: 36px; height: 36px; }
+
+/* 構圖 3：右上雙色斜膠囊 + 左中胖水滴 + 右下大圓球 + 左下小方塊 */
+.layout-3 .pos-tr { top: 20px; right: -35px; width: 175px; height: 78px; transform: rotate(-22deg); }
+.layout-3 .pos-ml { top: 34%; left: -50px; width: 155px; height: 145px; transform: rotate(15deg); }
+.layout-3 .pos-br { bottom: -40px; right: -25px; width: 180px; height: 180px; }
+.layout-3 .pos-bl { bottom: -18px; left: 50px; width: 85px; height: 85px; transform: rotate(24deg); }
+.layout-3 .pos-b1 { top: 12%; left: 32%; width: 26px; height: 26px; }
+.layout-3 .pos-b2 { bottom: 24%; right: 28%; width: 34px; height: 34px; }
+
+/* 構圖 4：右上圓角方塊 + 左側甜甜圈環 + 右下小軟糖 + 漂浮泡泡群 */
+.layout-4 .pos-tr { top: -30px; right: -20px; width: 165px; height: 165px; transform: rotate(22deg); }
+.layout-4 .pos-ml { top: 42%; left: -55px; width: 165px; height: 165px; }
+.layout-4 .pos-br { bottom: -30px; right: 20px; width: 150px; height: 68px; transform: rotate(14deg); }
+.layout-4 .pos-bl { bottom: 24px; left: 95px; width: 54px; height: 54px; }
+.layout-4 .pos-b1 { top: 16%; left: 22%; width: 34px; height: 34px; }
+.layout-4 .pos-b2 { top: 55%; right: 18%; width: 28px; height: 28px; }
+
+/* =========================================================
+   前景資訊層
+   ========================================================= */
+.content-container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+/* 頂部標籤與標題 (無多餘裝飾方塊遮擋右上角) */
+.header-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.tag {
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 4px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.category-tag {
+  background: var(--cat-bg);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px var(--cat-shadow);
+}
+.topic-tag {
+  background: rgba(255, 255, 255, 0.85);
+  color: #3C3C3D;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.title-row {
+  margin-bottom: 14px;
+  max-width: 82%;
+}
+.main-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: #262B33;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+/* 核心定義卡片 */
+.definition-box {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 250, 252, 0.82) 100%);
+  border: 2px solid #FFFFFF;
+  border-radius: 22px;
+  padding: 16px 24px;
+  margin-bottom: 16px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 25px rgba(100, 116, 139, 0.08), 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+.def-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #FFE58F 0%, #FFD666 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(250, 173, 20, 0.3);
+}
+.def-text {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #3C3C3D;
+  flex: 1;
+  min-width: 0;
+}
+.def-label {
+  color: #D4380D;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.def-body {
+  flex: 1;
+  min-width: 0;
+}
+.def-body strong {
+  color: #D4380D;
+  font-weight: 800;
+  background: linear-gradient(120deg, rgba(255, 214, 102, 0.3) 0%, rgba(255, 133, 192, 0.2) 100%);
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  white-space: nowrap;
+}
+
+/* 核心要點網格 (橫式 16:9 依要點數量自動均分欄寬，不寫死 3 欄) */
+.points-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.point-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.82) 100%);
+  border: 2px solid #FFFFFF;
+  border-radius: 22px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 24px rgba(100, 116, 139, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 漸層頂邊彩色光芒 */
+.point-1 { border-top: 6px solid; border-image: linear-gradient(90deg, #FF85C0, #FFADD2) 1; }
+.point-2 { border-top: 6px solid; border-image: linear-gradient(90deg, #36CFC9, #87E8DE) 1; }
+.point-3 { border-top: 6px solid; border-image: linear-gradient(90deg, #B37FEB, #D3ADF7) 1; }
+.point-4 { border-top: 6px solid; border-image: linear-gradient(90deg, #FFC53D, #FFE58F) 1; }
+
+.point-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #262B33;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.point-desc {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #4A4A4B;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.point-desc p {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.bullet-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* 膠囊標籤 (防止換行切斷，並固定左側寬度不縮水) */
+.badge-principle {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: #F1F5F9;
+  color: #475569;
+}
+.badge-solution {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-block;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.point-1 .badge-solution {
+  background: linear-gradient(135deg, #FFF0F6 0%, #FFD6EB 100%);
+  color: #EB2F96;
+  border: 1px solid #FFADD2;
+}
+.point-2 .badge-solution {
+  background: linear-gradient(135deg, #E6FFFB 0%, #B5F5EC 100%);
+  color: #13C2C2;
+  border: 1px solid #87E8DE;
+}
+.point-3 .badge-solution {
+  background: linear-gradient(135deg, #F9F0FF 0%, #EFDBFF 100%);
+  color: #722ED1;
+  border: 1px solid #D3ADF7;
+}
+.point-4 .badge-solution {
+  background: linear-gradient(135deg, #FFFBE6 0%, #FFF1B8 100%);
+  color: #D48806;
+  border: 1px solid #FFE58F;
+}
+
+/* 底部口訣與頁尾 */
+.footer-bar {
+  border-radius: 20px;
+  padding: 14px 22px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #FFFFFF;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.formula-box {
+  font-size: 14.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #3C3C3D;
+  flex: 1;
+  min-width: 0;
+}
+.formula-label {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.formula-highlight {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.55;
+  background: var(--formula-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900;
+  letter-spacing: 0.3px;
+}
+.keep-phrase {
+  display: inline-block;
+  white-space: nowrap;
+}
+.brand-tag {
+  font-size: 11px;
+  font-weight: 800;
+  color: #94A3B8;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* =========================================================
+   矩陣表格版型 (.has-table + .jelly-table-wrap + .insights-strip)
+   ========================================================= */
+.card-canvas.has-table {
+  padding: 28px 42px;
+}
+.card-canvas.has-table .header-tags {
+  margin-bottom: 6px;
+}
+.card-canvas.has-table .title-row {
+  margin-bottom: 8px;
+  max-width: 88%;
+}
+.card-canvas.has-table .main-title {
+  font-size: 27px;
+}
+.card-canvas.has-table .definition-box {
+  padding: 10px 18px;
+  margin-bottom: 10px;
+}
+.card-canvas.has-table .def-text {
+  font-size: 13.8px;
+  line-height: 1.5;
+}
+
+.jelly-table-wrap {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.84) 100%);
+  border: 2px solid #FFFFFF;
+  border-radius: 20px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 24px rgba(100, 116, 139, 0.08);
+  overflow: hidden;
+  margin-bottom: 10px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.jelly-table {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+}
+.jelly-table thead th {
+  background: linear-gradient(90deg, rgba(56, 189, 248, 0.16) 0%, rgba(129, 140, 248, 0.18) 55%, rgba(244, 114, 182, 0.15) 100%);
+  color: #1E293B;
+  font-size: 12.5px;
+  font-weight: 900;
+  padding: 9px 12px;
+  text-align: left;
+  border-bottom: 1.5px solid rgba(148, 163, 184, 0.25);
+  white-space: nowrap;
+}
+.jelly-table tbody td {
+  padding: 8px 12px;
+  font-size: 12.2px;
+  line-height: 1.42;
+  color: #3C3C3D;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  vertical-align: middle;
+  line-break: strict;
+}
+.jelly-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.jelly-table tbody tr:nth-child(even) td {
+  background: rgba(248, 250, 252, 0.45);
+}
+
+.tier-pill {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tier-1 { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+.tier-2 { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
+.tier-3 { background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
+.tier-4 { background: #FCE7F3; color: #BE185D; border: 1px solid #FBCFE8; }
+.tier-5 { background: var(--cat-bg); color: #FFFFFF; }
+
+/* 表格下方彈性重點提醒條 (依實際條數自動均分欄寬，可 1~N 條或省略) */
+.insights-strip {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.82) 100%);
+  border: 2px solid #FFFFFF;
+  border-radius: 18px;
+  padding: 10px 18px;
+  margin-bottom: 10px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 18px rgba(100, 116, 139, 0.06);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+.insight-item {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 11.8px;
+  line-height: 1.45;
+  color: #4A4A4B;
+  line-break: strict;
+}
+.ins-badge {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ins-1 { background: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD; }
+.ins-2 { background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
+.ins-3 { background: #FCE7F3; color: #BE185D; border: 1px solid #FBCFE8; }
+.ins-4 { background: #FEFCE8; color: #B45309; border: 1px solid #FDE047; }
+.ins-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==========================================================================
+   A4 直式 PNG 導出與列印響應式規則
+   當視窗寬度 <= 760px (例如截圖腳本指定 680x962) 或列印時自動觸發
+   ========================================================================== */
+@media (max-width: 760px), print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    padding: 0;
+    background: transparent;
+    min-height: auto;
+    display: block;
+  }
+
+  .card-canvas {
+    width: 680px;
+    height: 962px;
+    max-width: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+    padding: 44px 40px;
+    box-shadow: none;
+    border: 4px solid #FFFFFF;
+  }
+
+  .title-row {
+    max-width: 480px;
+    margin-bottom: 18px;
+  }
+
+  .main-title {
+    font-size: 27px;
+    line-height: 1.3;
+  }
+
+  .definition-box {
+    align-items: flex-start;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+  }
+
+  .def-text {
+    font-size: 14.5px;
+    line-break: strict;
+  }
+
+  /* 橫式三欄自動切換為 A4 直式縱向堆疊 */
+  .points-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 18px;
+  }
+
+  .point-card {
+    padding: 18px 22px;
+  }
+
+  .point-title {
+    font-size: 16.5px;
+  }
+
+  .point-desc {
+    font-size: 13.5px;
+    line-break: strict;
+  }
+
+  .footer-bar {
+    gap: 12px;
+  }
+
+  .formula-box {
+    font-size: 12.5px;
+  }
+
+  /* 表格版型於 A4 直式自動收緊 */
+  .card-canvas.has-table {
+    padding: 30px 28px;
+  }
+  .card-canvas.has-table .title-row {
+    max-width: 490px;
+    margin-bottom: 10px;
+  }
+  .card-canvas.has-table .main-title {
+    font-size: 24px;
+    line-height: 1.28;
+  }
+  .card-canvas.has-table .definition-box {
+    padding: 11px 16px;
+    margin-bottom: 12px;
+  }
+  .card-canvas.has-table .def-text {
+    font-size: 13px;
+  }
+  .jelly-table-wrap {
+    margin-bottom: 12px;
+    border-radius: 18px;
+  }
+  .jelly-table thead th {
+    font-size: 11.5px;
+    padding: 9px 8px;
+  }
+  .jelly-table tbody td {
+    font-size: 11.2px;
+    line-height: 1.42;
+    padding: 8px 8px;
+  }
+  .tier-pill {
+    font-size: 10.5px;
+    padding: 2px 7px;
+  }
+  .insights-strip {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .insight-item {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================================================
+   橫式 16:9 PNG 滿版導出規則 (搭配 export_png.py --landscape 視窗 1200x675)
+   ========================================================================== */
+@media (width: 1200px) and (height: 675px) {
+  body {
+    padding: 0;
+    background: transparent;
+    min-height: auto;
+    display: block;
+  }
+
+  .card-canvas {
+    width: 1200px;
+    height: 675px;
+    max-width: none;
+    aspect-ratio: auto;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{title}} - 學習圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../templates/macaron-style.css">
+</head>
+<body>
+
+  <div class="card-canvas {{theme_class}} {{layout_class}} {{extra_canvas_class}}">
+    <!-- 背景流動極光與 3D 浮雕裝飾層 (依卡片編號自動變奏配色與構圖) -->
+    <div class="bg-gradient-mesh">
+      <div class="mesh-glow-1"></div>
+      <div class="mesh-glow-2"></div>
+      <div class="mesh-glow-3"></div>
+      {{bg_shapes_html}}
+    </div>
+
+    <!-- 前景資訊層 (保留右上角開闊視野，不放非文字方塊) -->
+    <div class="content-container">
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">{{category}}</span>
+          {{tags_html}}
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">{{title}}</h2>
+        </div>
+      </div>
+
+      <!-- 核心定義卡片 -->
+      <div class="definition-box">
+        <div class="def-icon-box">💡</div>
+        <div class="def-text">
+          <span class="def-label">核心定義：</span>
+          <span class="def-body">{{definition_html}}</span>
+        </div>
+      </div>
+
+      <!-- 核心內容區 (自動對應並列卡片或果凍表格) -->
+      {{body_html}}
+
+      <!-- 底部口訣與頁尾 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span class="formula-label">✨ 實踐口訣：</span>
+          <span class="formula-highlight">{{formula}}</span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #{{card_id}}</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

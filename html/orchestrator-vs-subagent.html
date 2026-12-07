@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orchestrator 協調器 vs. 子代理 Sub-agent - 學習圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../templates/macaron-style.css">
+  <style>
+    .title-br-a4 {
+      display: none;
+    }
+    .points-grid {
+      flex: 1;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .point-card {
+      padding: 22px 24px;
+      gap: 14px;
+    }
+    .point-title {
+      font-size: 19px;
+    }
+    .point-desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      flex: 1;
+      justify-content: space-evenly;
+      gap: 12px;
+    }
+    /* 三個不同顏色的精緻小標題膠囊 */
+    .sub-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 8px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sub-1 {
+      background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%);
+      color: #E11D48;
+      border: 1px solid #FECDD3;
+    }
+    .sub-2 {
+      background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 100%);
+      color: #0284C7;
+      border: 1px solid #BAE6FD;
+    }
+    .sub-3 {
+      background: linear-gradient(135deg, #FEFCE8 0%, #FEF08A 100%);
+      color: #B45309;
+      border: 1px solid #FDE047;
+    }
+    /* 內文關鍵詞：粗體 + 柔和馬卡龍底線標記 */
+    .kw {
+      font-weight: 800;
+      color: #1E293B;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+      text-decoration-skip-ink: none;
+    }
+    .point-1 .kw {
+      text-decoration-color: rgba(251, 146, 60, 0.55);
+    }
+    .point-2 .kw {
+      text-decoration-color: rgba(56, 189, 248, 0.6);
+    }
+
+    @media (max-width: 760px), print {
+      .title-br-a4 {
+        display: block;
+      }
+      .points-grid {
+        gap: 16px;
+      }
+      .point-card {
+        flex: 1;
+        padding: 20px 22px;
+        gap: 12px;
+      }
+      .point-title {
+        font-size: 18px;
+      }
+      .point-desc {
+        font-size: 14px;
+        line-height: 1.62;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-canvas theme-peach layout-2">
+    <!-- 背景流動極光與 3D 浮雕裝飾層 (依卡片編號自動變奏配色與構圖) -->
+    <div class="bg-gradient-mesh">
+      <div class="mesh-glow-1"></div>
+      <div class="mesh-glow-2"></div>
+      <div class="mesh-glow-3"></div>
+      <div class="geo-3d shape-donut pos-tr"></div>
+      <div class="geo-3d shape-sphere pos-bl"></div>
+      <div class="geo-3d shape-pill pos-mr"></div>
+      <div class="geo-3d shape-mini pos-br"></div>
+      <div class="geo-3d shape-bubble pos-b1"></div>
+      <div class="geo-3d shape-bubble pos-b2"></div>
+    </div>
+
+    <!-- 前景資訊層 (保留右上角開闊視野，不放非文字方塊) -->
+    <div class="content-container">
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">AI Agent 架構設計</span>
+          <span class="tag topic-tag">Orchestrator</span>
+          <span class="tag topic-tag">Sub-agent</span>
+          <span class="tag topic-tag">多代理協作</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">Orchestrator 協調器 vs.<span class="title-br-a4"></span> 子代理 Sub-agent</h2>
+        </div>
+      </div>
+
+      <!-- 核心定義卡片 -->
+      <div class="definition-box">
+        <div class="def-icon-box">💡</div>
+        <div class="def-text">
+          <span class="def-label">核心定義：</span>
+          <span class="def-body">兩者最大差異在於<strong>「單一對話切換」</strong>與<strong>「獨立分身並行」</strong>：Orchestrator 在同一視窗輪流切換模型共享記憶；Sub-agent 則派出隔離分身各自處理，最後只回報精簡摘要。</span>
+        </div>
+      </div>
+
+      <!-- 核心要點 (寬螢幕橫向並排 / A4直式自動垂直堆疊) -->
+      <div class="points-grid">
+        <div class="point-card point-1">
+  <div class="point-title"><span>🎯</span> 1. Orchestrator（協調器）</div>
+  <div class="point-desc">
+    <p><span class="sub-badge sub-1">運作與記憶</span><span class="bullet-text"><span class="kw">單一主線程</span>在同視窗動態切換兩種模型，<span class="kw">完全共享</span>同一份完整對話紀錄。</span></p>
+    <p><span class="sub-badge sub-2">目的與場景</span><span class="bullet-text">把「想」與「做」拆給不同等級模型以<span class="kw">節省額度並加速</span>；適合單一專案開發、強模型規劃架構＋快模型寫扣。</span></p>
+    <p><span class="sub-badge sub-3">形象比喻</span><span class="bullet-text">總工程師帶高速打字員<span class="kw">共用一張辦公桌</span>，看圖紙下指令、打字員即時修改，隨時同步進度。</span></p>
+  </div>
+</div>
+        <div class="point-card point-2">
+  <div class="point-title"><span>🤖</span> 2. 子代理（Sub-agent）</div>
+  <div class="point-desc">
+    <p><span class="sub-badge sub-1">運作與記憶</span><span class="bullet-text"><span class="kw">多線程分支</span>派發獨立分身代理，上下文<span class="kw">彼此隔離</span>，完成局部任務後才回報摘要。</span></p>
+    <p><span class="sub-badge sub-2">目的與場景</span><span class="bullet-text"><span class="kw">避免雜訊污染</span>並支援<span class="kw">並行處理</span>；適合跨檔大規模搜尋、平行測試方案或繁瑣 Log 排查。</span></p>
+    <p><span class="sub-badge sub-3">形象比喻</span><span class="bullet-text">專案經理把任務拆給外包專員<span class="kw">各自回房處理</span>，主經理不會看到草稿，最後只收精簡結論。</span></p>
+  </div>
+</div>
+      </div>
+
+      <!-- 底部口訣與頁尾 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span class="formula-label">✨ 實踐口訣：</span>
+          <span class="formula-highlight"><span class="keep-phrase">單檔寫扣要同步選協調器、</span><span class="keep-phrase">大量搜尋怕污染派子代理！</span></span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #07</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

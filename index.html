@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>馬卡龍學習圖卡藝廊 — Macaron Learning Cards Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #3C3C3D;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #FFF0F6 0%, #F0FDF4 35%, #E6FFFB 65%, #F9F0FF 100%);
+      position: relative;
+      overflow-x: hidden;
+      padding: 40px 24px 64px;
+    }
+
+    /* 背景流動極光裝飾 */
+    .bg-aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .glow-1 {
+      position: absolute; top: -100px; right: -80px; width: 460px; height: 460px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 182, 219, 0.55) 0%, transparent 70%); filter: blur(50px);
+    }
+    .glow-2 {
+      position: absolute; bottom: -100px; left: -80px; width: 480px; height: 480px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(142, 234, 222, 0.55) 0%, transparent 70%); filter: blur(55px);
+    }
+    .glow-3 {
+      position: absolute; top: 40%; left: 45%; width: 380px; height: 380px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(211, 188, 255, 0.4) 0%, transparent 70%); filter: blur(60px);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 頁首標題區 */
+    .hero {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.8) 100%);
+      border: 2px solid #FFFFFF;
+      border-radius: 28px;
+      padding: 32px 36px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 16px 36px rgba(100, 116, 139, 0.08);
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .hero-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: linear-gradient(135deg, #FF85C0 0%, #B37FEB 100%);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(235, 47, 150, 0.22);
+    }
+    .hero h1 {
+      font-size: 32px;
+      font-weight: 900;
+      color: #262B33;
+      line-height: 1.3;
+    }
+    .hero p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #4A4A4B;
+      max-width: 820px;
+    }
+
+    /* 分類篩選列 */
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 2px solid #FFFFFF;
+      background: rgba(255, 255, 255, 0.85);
+      color: #3C3C3D;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 12px rgba(100, 116, 139, 0.06);
+      transition: all 0.18s ease;
+    }
+    .filter-btn:hover {
+      transform: translateY(-1px);
+      background: #FFFFFF;
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #FF85C0 0%, #B37FEB 100%);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(235, 47, 150, 0.25);
+    }
+
+    /* 作品集網格 */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+    .work-card {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.84) 100%);
+      border: 2px solid #FFFFFF;
+      border-radius: 24px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 28px rgba(100, 116, 139, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .work-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 36px rgba(100, 116, 139, 0.14);
+    }
+    .work-card.hidden {
+      display: none;
+    }
+
+    .thumb-wrap {
+      display: block;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid #E2E8F0;
+      background: #F8FAFC;
+      aspect-ratio: 680 / 962;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cat-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+    .card-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #94A3B8;
+    }
+    .work-title {
+      font-size: 17.5px;
+      font-weight: 900;
+      color: #262B33;
+      line-height: 1.35;
+    }
+    .work-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #4A4A4B;
+      flex: 1;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+    .btn {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary {
+      background: linear-gradient(135deg, #FF85C0 0%, #B37FEB 100%);
+      color: #FFFFFF;
+    }
+    .btn-html {
+      background: #E0F2FE;
+      color: #0284C7;
+      border: 1px solid #BAE6FD;
+    }
+    .btn-land {
+      background: #ECFDF5;
+      color: #059669;
+      border: 1px solid #A7F3D0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #64748B;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-aurora">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+    <div class="glow-3"></div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <span class="hero-badge">🍨 Macaron Learning Card Gallery</span>
+      <h1>馬卡龍學習圖卡作品集</h1>
+      <p>
+        透過「Markdown 筆記審查 ➔ 雙模版響應式 HTML 預覽 ➔ Retina 2x 高畫質 PNG 導出」三階段門禁工作流打造。
+        固定採用清新馬卡龍極光果凍風，涵蓋 AI 科技、系統架構、經濟思維與認知心理等跨領域主題，支援 A4 直式與 16:9 橫式雙版本。
+      </p>
+    </header>
+
+    <div class="filters">
+      <button class="filter-btn active" data-cat="all">全部作品 (10)</button>
+      <button class="filter-btn" data-cat="ai">AI 與科技 (6)</button>
+      <button class="filter-btn" data-cat="workflow">系統與工作流 (2)</button>
+      <button class="filter-btn" data-cat="mindset">思維與經濟 (2)</button>
+    </div>
+
+    <main class="gallery-grid">
+      <!-- #02 心流狀態 -->
+      <article class="work-card" data-cat="mindset">
+        <a class="thumb-wrap" href="png/flow-state-a4-final.png" target="_blank">
+          <img src="png/flow-state-a4-final.png" alt="什麼是心流狀態？" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">認知心理學</span>
+          <span class="card-num">#02</span>
+        </div>
+        <h2 class="work-title">什麼是心流狀態？大腦最高效的沉浸體驗</h2>
+        <p class="work-desc">本專案風格定案標竿圖卡。以極光暈染背景搭配 3D 果凍高光幾何，拆解心流三大觸發機制。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="png/flow-state-a4-final.png" target="_blank">A4 直式 PNG</a>
+          <a class="btn btn-html" href="html/flow-state.html" target="_blank">16:9 網頁版</a>
+        </div>
+      </article>
+
+      <!-- #03 工作流指南 -->
+      <article class="work-card" data-cat="workflow">
+        <a class="thumb-wrap" href="png/card-workflow-guide.png" target="_blank">
+          <img src="png/card-workflow-guide.png" alt="學習圖卡製作流水線" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">工作流與品質管理</span>
+          <span class="card-num">#03</span>
+        </div>
+        <h2 class="work-title">學習圖卡製作流水線：三階段品質把關指南</h2>
+        <p class="work-desc">首次套用蜜桃蘇打口味與 3D 立體曲面甜甜圈環構圖，完整介紹三階段門禁把關流程。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="png/card-workflow-guide.png" target="_blank">A4 直式 PNG</a>
+          <a class="btn btn-html" href="html/card-workflow-guide.html" target="_blank">16:9 網頁版</a>
+        </div>
+      </article>
+
+      <!-- #04 機會成本 -->
+      <article class="work-card" data-cat="mindset">
+        <a class="thumb-wrap" href="png/opportunity-cost.png" target="_blank">
+          <img src="png/opportunity-cost.png" alt="什麼是機會成本？" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">經濟學與決策思維</span>
+          <span class="card-num">#04</span>
+        </div>
+        <h2 class="work-title">什麼是機會成本？看懂每個選擇背後的隱藏代價</h2>
+        <p class="work-desc">藍莓優格口味與胖水滴構圖，實作懸掛對齊與語意分句保護，釐清外顯成本、隱藏成本與沉沒成本。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="png/opportunity-cost.png" target="_blank">A4 直式 PNG</a>
+          <a class="btn btn-html" href="html/opportunity-cost.html" target="_blank">16:9 網頁版</a>
+        </div>
+      </article>
+
+      <!-- #05 iPhone 18 -->
+      <article class="work-card" data-cat="ai">
+        <a class="thumb-wrap" href="png/iphone-18-spring-2027.png" target="_blank">
+          <img src="png/iphone-18-spring-2027.png" alt="2027 春季 iPhone 18 新機陣容" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">科技趨勢與蘋果新品</span>
+          <span class="card-num">#05</span>
+        </div>
+        <h2 class="work-title">2027 春季 iPhone 18 新機陣容：規格與策略</h2>
+        <p class="work-desc">檸檬抹茶口味，打破固定三點限制，採「前三等大並排 ＋ 第四點精簡橫幅」為主次區隔版型。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="png/iphone-18-spring-2027.png" target="_blank">A4 直式 PNG</a>
+          <a class="btn btn-land" href="png/iphone-18-spring-2027-landscape.png" target="_blank">16:9 橫式 PNG</a>
+          <a class="btn btn-html" href="html/iphone-18-spring-2027.html" target="_blank">網頁版</a>
+        </div>
+      </article>
+
+      <!-- #06 三大 AI 模型命名學 -->
+      <article class="work-card" data-cat="ai">
+        <a class="thumb-wrap" href="png/ai-model-naming.png" target="_blank">
+          <img src="png/ai-model-naming.png" alt="三大 AI 模型命名學" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">AI 趨勢與科技科普</span>
+          <span class="card-num">#06</span>
+        </div>
+        <h2 class="work-title">三大 AI 模型命名學：從元素、宇宙到文學</h2>
+        <p class="work-desc">嵌入 Google Gemini、OpenAI 與 Anthropic Claude 向量 Logo，整理各模型命名典故與優勢定位。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="png/ai-model-naming.png" target="_blank">A4 直式 PNG</a>
+          <a class="btn btn-html" href="html/ai-model-naming.html" target="_blank">16:9 網頁版</a>
+        </div>
+      </article>
+
+      <!-- #07 Orchestrator vs Sub-agent -->
+      <article class="work-card" data-cat="ai">
+        <a class="thumb-wrap" href="png/orchestrator-vs-subagent.png" target="_blank">
+          <img src="png/orchestrator-vs-subagent.png" alt="Orchestrator 協調器 vs. 子代理 Sub-agent" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">AI Agent 架構設計</span>
+          <span class="card-num">#07</span>
+        </div>
+        <h2 class="work-title">Orchestrator 協調器 vs. 子代理 Sub-agent</h2>
+        <p class="work-desc">雙欄對比版型，搭配三色小標題膠囊與關鍵詞底線標記，解析單線程切換與多線程分身差異。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="png/orchestrator-vs-subagent.png" target="_blank">A4 直式 PNG</a>
+          <a class="btn btn-land" href="png/orchestrator-vs-subagent-landscape.png" target="_blank">16:9 橫式 PNG</a>
+          <a class="btn btn-html" href="html/orchestrator-vs-subagent.html" target="_blank">網頁版</a>
+        </div>
+      </article>
+
+      <!-- #08 Google AI 個人方案 -->
+      <article class="work-card" data-cat="ai">
+        <a class="thumb-wrap" href="png/google-ai-plans-2026.png" target="_blank">
+          <img src="png/google-ai-plans-2026.png" alt="Google AI 個人訂閱方案全解析" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">AI 工具與訂閱指南</span>
+          <span class="card-num">#08</span>
+        </div>
+        <h2 class="work-title">Google AI 個人訂閱方案全解析（2026 Gemini 4）</h2>
+        <p class="work-desc">首張「馬卡龍毛玻璃果凍表格 ＋ 重點提醒條」版型，清楚比較五大層級月費、模型與脈絡額度。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="png/google-ai-plans-2026.png" target="_blank">A4 直式 PNG</a>
+          <a class="btn btn-land" href="png/google-ai-plans-2026-landscape.png" target="_blank">16:9 橫式 PNG</a>
+          <a class="btn btn-html" href="html/google-ai-plans-2026.html" target="_blank">網頁版</a>
+        </div>
+      </article>
+
+      <!-- #09 工作流流程與原理 -->
+      <article class="work-card" data-cat="workflow">
+        <a class="thumb-wrap" href="png/workflow-architecture-principles.png" target="_blank">
+          <img src="png/workflow-architecture-principles.png" alt="學習圖卡自動化工作流：流程與原理" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">系統架構與工作流</span>
+          <span class="card-num">#09</span>
+        </div>
+        <h2 class="work-title">學習圖卡自動化工作流：三階段流程與原理</h2>
+        <p class="work-desc">「上 3 下 2（1:2 比例）」版型與線性 SVG 圖示，涵蓋流程治理並以初學者語言解析 Python、CSS 與 SVG。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="png/workflow-architecture-principles.png" target="_blank">A4 直式 PNG</a>
+          <a class="btn btn-land" href="png/workflow-architecture-principles-landscape.png" target="_blank">16:9 橫式 PNG</a>
+          <a class="btn btn-html" href="html/workflow-architecture-principles.html" target="_blank">網頁版</a>
+        </div>
+      </article>
+
+      <!-- #10 本地 AI 模型入門 -->
+      <article class="work-card" data-cat="ai">
+        <a class="thumb-wrap" href="png/local-llm-basics.png" target="_blank">
+          <img src="png/local-llm-basics.png" alt="本地 AI 模型入門" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">AI 基礎與本地部署</span>
+          <span class="card-num">#10</span>
+        </div>
+        <h2 class="work-title">本地 AI 模型入門：幾 B 硬體需求與檔名速查</h2>
+        <p class="work-desc">姊妹卡 1。結合果凍表格與透明去背馬卡龍背景插圖，速查參數規模、RAM/VRAM 與 Q4/GGUF 規格。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="png/local-llm-basics.png" target="_blank">A4 直式 PNG</a>
+          <a class="btn btn-html" href="html/local-llm-basics.html" target="_blank">16:9 網頁版</a>
+        </div>
+      </article>
+
+      <!-- #11 AI 模型架構解密 -->
+      <article class="work-card" data-cat="ai">
+        <a class="thumb-wrap" href="png/local-llm-architecture.png" target="_blank">
+          <img src="png/local-llm-architecture.png" alt="AI 模型架構解密" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">AI 基礎與本地部署</span>
+          <span class="card-num">#11</span>
+        </div>
+        <h2 class="work-title">AI 模型架構解密：標準 4B vs. A3B vs. E4B</h2>
+        <p class="work-desc">姊妹卡 2。三欄並列搭配線性 SVG 圖示與白話比喻，區分 Dense、MoE 激活參數與 Edge 等效運算。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="png/local-llm-architecture.png" target="_blank">A4 直式 PNG</a>
+          <a class="btn btn-land" href="png/local-llm-architecture-landscape.png" target="_blank">16:9 橫式 PNG</a>
+          <a class="btn btn-html" href="html/local-llm-architecture.html" target="_blank">網頁版</a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Built with Google Antigravity &amp; Macaron Learning Card Workflow
+    </footer>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.work-card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        cards.forEach(card => {
+          if (cat === 'all' || card.dataset.cat === cat) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

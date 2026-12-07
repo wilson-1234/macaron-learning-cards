@@ -1,0 +1,6 @@
+extracted_pptx/
+__pycache__/
+*.pyc
+test_edge.png
+.DS_Store
+Thumbs.db

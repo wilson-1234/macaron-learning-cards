@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>學習圖卡製作流水線：三階段品質把關指南 - 學習圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../templates/macaron-style.css">
+</head>
+<body>
+
+  <div class="card-canvas theme-peach layout-2">
+    <!-- 背景流動極光與 3D 浮雕裝飾層 (依卡片編號自動變奏配色與構圖) -->
+    <div class="bg-gradient-mesh">
+      <div class="mesh-glow-1"></div>
+      <div class="mesh-glow-2"></div>
+      <div class="mesh-glow-3"></div>
+      <div class="geo-3d shape-donut pos-tr"></div>
+      <div class="geo-3d shape-sphere pos-bl"></div>
+      <div class="geo-3d shape-pill pos-mr"></div>
+      <div class="geo-3d shape-mini pos-br"></div>
+      <div class="geo-3d shape-bubble pos-b1"></div>
+      <div class="geo-3d shape-bubble pos-b2"></div>
+    </div>
+
+    <!-- 前景資訊層 (保留右上角開闊視野，不放非文字方塊) -->
+    <div class="content-container">
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">工作流與品質管理</span>
+          <span class="tag topic-tag">三階段門禁</span>
+          <span class="tag topic-tag">馬卡龍果凍風</span>
+          <span class="tag topic-tag">雙模版響應式</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">學習圖卡製作流水線：三階段品質把關指南</h2>
+        </div>
+      </div>
+
+      <!-- 核心定義卡片 -->
+      <div class="definition-box">
+        <div class="def-icon-box">💡</div>
+        <div class="def-text">
+          <strong>核心定義：</strong><strong>圖卡流水線</strong>嚴格禁止未經審核的一條龍產出，而是透過<strong>「三階段門禁把關」</strong>，讓跨領域知識先經結構提煉，再套用固定雙模版渲染並輸出高畫質圖卡。
+        </div>
+      </div>
+
+      <!-- 核心要點 (寬螢幕橫向並排 / A4直式自動垂直堆疊) -->
+      <div class="points-grid">
+        <div class="point-card point-1">
+  <div class="point-title"><span>📝</span> 1. 階段 1：筆記結構審查 (notes/*.md)</div>
+  <div class="point-desc">
+    <p><span class="badge-principle">原理</span>版面空間有限，未經提煉的長文直接排版必定擁擠爆版。</p><p><span class="badge-solution">解法</span>限制 150～300 字，固定拆為「核心定義、2～4 個要點、記憶口訣」，確認用詞後才放行。</p>
+  </div>
+</div>
+        <div class="point-card point-2">
+  <div class="point-title"><span>🎨</span> 2. 階段 2：雙模版 HTML 預覽 (html/*.html)</div>
+  <div class="point-desc">
+    <p><span class="badge-principle">原理</span>同一份 HTML 需兼顧電腦橫式簡報瀏覽與後續直式輸出。</p><p><span class="badge-solution">解法</span>套用 macaron-learning-card 技能生成 16:9 橫式頁面，確認無捲軸、右上果凍球不被遮擋才放行。</p>
+  </div>
+</div>
+        <div class="point-card point-3">
+  <div class="point-title"><span>🖼️</span> 3. 階段 3：A4 直式 PNG 導出 (png/*.png)</div>
+  <div class="point-desc">
+    <p><span class="badge-principle">原理</span>利用響應式 CSS（&lt;= 760px）自動切換為 A4 直式垂直堆疊。</p><p><span class="badge-solution">解法</span>透過無頭瀏覽器以 2x 解析度輸出 1360×1924 圖檔，並檢查色塊標籤絕無換行斷裂。</p>
+  </div>
+</div>
+      </div>
+
+      <!-- 底部口訣與頁尾 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span>✨ 實踐口訣：</span>
+          <span class="formula-highlight">筆記先精煉、預覽看橫式、截圖轉直式、每關必確認！</span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #03</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
