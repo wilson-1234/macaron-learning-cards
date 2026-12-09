@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>什麼是走資派？從文革批判到現代語境 - 學習圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../templates/macaron-style.css">
+  <style>
+    .title-br-a4 { display: none; }
+    .icon-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-canvas { padding: 30px 44px; }
+    .header-tags { margin-bottom: 6px; }
+    .title-row { margin-bottom: 8px; max-width: 88%; }
+    .main-title { font-size: 28px; }
+    .definition-box { padding: 11px 20px; margin-bottom: 12px; }
+    .def-text { font-size: 14.2px; }
+
+    .points-grid {
+      flex: 1;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 12px;
+      align-items: stretch;
+    }
+    .point-card { padding: 16px 18px; gap: 8px; }
+    .point-title { font-size: 15.8px; }
+    .point-desc {
+      font-size: 13.2px;
+      line-height: 1.56;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-evenly;
+    }
+    /* 第四點：與「修正主義」的關聯（精簡橫幅） */
+    .point-4 {
+      grid-column: 1 / -1;
+      padding: 11px 18px;
+      gap: 6px;
+      flex: none;
+    }
+    .point-4 .point-title { font-size: 14.8px; }
+    .point-4 .point-desc {
+      flex-direction: row;
+      gap: 20px;
+      font-size: 12.6px;
+      justify-content: flex-start;
+    }
+    .point-4 .point-desc p { flex: 1; }
+
+    /* 多色小標題膠囊 + 懸掛對齊 */
+    .sub-pill {
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sub-mint   { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+    .sub-yellow { background: #FEFCE8; color: #B45309; border: 1px solid #FDE047; }
+    .sub-blue   { background: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD; }
+    .sub-pink   { background: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3; }
+    .sub-purple { background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
+    .sub-peach  { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+
+    .kw {
+      font-weight: 800;
+      color: #1E293B;
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: none;
+    }
+    .point-1 .kw { text-decoration-color: rgba(244, 114, 182, 0.55); }
+    .point-2 .kw { text-decoration-color: rgba(54, 207, 201, 0.6); }
+    .point-3 .kw { text-decoration-color: rgba(179, 127, 235, 0.6); }
+    .point-4 .kw { text-decoration-color: rgba(250, 173, 20, 0.65); }
+
+    @media (max-width: 760px), print {
+      .card-canvas { padding: 28px 32px; }
+      .title-br-a4 { display: block; }
+      .title-row { max-width: 480px; margin-bottom: 10px; }
+      .main-title { font-size: 24px; }
+      .definition-box { padding: 11px 16px; margin-bottom: 11px; }
+      .def-text { font-size: 13.2px; }
+      .points-grid { gap: 10px; margin-bottom: 11px; }
+      .point-card { padding: 13px 16px; gap: 6px; }
+      .point-title { font-size: 15px; }
+      .point-desc { font-size: 12.6px; line-height: 1.5; gap: 5px; flex: none; justify-content: flex-start; }
+      .point-4 { padding: 11px 16px; }
+      .point-4 .point-title { font-size: 14px; }
+      .point-4 .point-desc { flex-direction: column; font-size: 12px; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-canvas theme-lemon layout-4 ">
+    <!-- 背景流動極光與 3D 浮雕裝飾層 (依卡片編號自動變奏配色與構圖) -->
+    <div class="bg-gradient-mesh">
+      <div class="mesh-glow-1"></div>
+      <div class="mesh-glow-2"></div>
+      <div class="mesh-glow-3"></div>
+      <div class="geo-3d shape-cube pos-tr"></div>
+      <div class="geo-3d shape-donut pos-ml"></div>
+      <div class="geo-3d shape-pill pos-br"></div>
+      <div class="geo-3d shape-mini pos-bl"></div>
+      <div class="geo-3d shape-bubble pos-b1"></div>
+      <div class="geo-3d shape-bubble pos-b2"></div>
+    </div>
+
+    <!-- 前景資訊層 (保留右上角開闊視野，不放非文字方塊) -->
+    <div class="content-container">
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">中國近現代史與政治詞彙</span>
+          <span class="tag topic-tag">走資派</span>
+          <span class="tag topic-tag">文化大革命</span>
+          <span class="tag topic-tag">修正主義</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">什麼是走資派？<span class="title-br-a4"></span>從文革批判到現代語境</h2>
+        </div>
+      </div>
+
+      <!-- 核心定義卡片 -->
+      <div class="definition-box">
+        <div class="def-icon-box">💡</div>
+        <div class="def-text">
+          <span class="def-label">核心定義：</span>
+          <span class="def-body"><strong>走資派</strong>是「<strong>走資本主義道路的當權派</strong>」簡稱，為文革時期最具殺傷力的政治標籤，專門指涉在黨政內部掌握實權、被控推行<strong>修正主義</strong>路線的務實派幹部。</span>
+        </div>
+      </div>
+
+      <!-- 核心內容區 (自動對應並列卡片或果凍表格) -->
+      <div class="points-grid">
+        <div class="point-card point-1">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#A7F3D0" fill-opacity="0.55"/><line x1="7" y1="9" x2="14" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg></span>
+    1. 詞彙起源與擔憂
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-mint">正式提出</span><span class="bullet-text">1965 年初<span class="kw">《二十三條》</span>首度提出，重點整肅「黨內走資本主義道路的當權派」。</span></p>
+    <p><span class="sub-pill sub-yellow">深層擔憂</span><span class="bullet-text">毛澤東憂心掌權幹部如蘇聯赫魯雪夫般<span class="kw">變質復辟</span>資本主義制度。</span></p>
+  </div>
+</div>
+        <div class="point-card point-2">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5" fill="#FEF08A" fill-opacity="0.65"/><circle cx="16.5" cy="9.5" r="2.5" fill="#FEF08A" fill-opacity="0.65"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 19c0-2.5 1.8-4.5 4.2-4.8"/></svg></span>
+    2. 文革代表與擴大化
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-blue">頭號二號</span><span class="bullet-text">國家主席<span class="kw">劉少奇</span>（頭號）與總書記<span class="kw">鄧小平</span>（二號）合稱劉鄧司令部。</span></p>
+    <p><span class="sub-pill sub-pink">標籤泛化</span><span class="bullet-text">運動擴大後，凡重視<span class="kw">生產力或專業技術</span>的幹部皆可能遭扣帽批鬥。</span></p>
+  </div>
+</div>
+        <div class="point-card point-3">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.3" fill="none"/><path d="M3 12a9 9 0 0 1 15.5-6.3"/><polyline points="3 7 3 12 8 12"/><polyline points="21 17 21 12 16 12"/><circle cx="12" cy="12" r="3" fill="#DDD6FE" fill-opacity="0.7"/></svg></span>
+    3. 平反與現代語境
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-purple">歷史平反</span><span class="bullet-text">1976 年文革結束後推動<span class="kw">撥亂反正與改革開放</span>，昔日走資派全數平反。</span></p>
+    <p><span class="sub-pill sub-peach">現代借代</span><span class="bullet-text">官方已停用，但網路「<span class="kw">新左派</span>」偶爾借用諷刺官商勾結或權貴階層。</span></p>
+  </div>
+</div>
+        <div class="point-card point-4">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" fill="#BAE6FD" fill-opacity="0.45"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
+    4. 與「修正主義」的關聯
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-blue">思想 vs. 人物</span><span class="bullet-text"><span class="kw">修正主義</span>指背離馬列的「思想路線」；<span class="kw">走資派</span>則是掌權推行該路線的「人與集團」。</span></p>
+    <p><span class="sub-pill sub-mint">互為表裡</span><span class="bullet-text">兩者在毛澤東時期政治語境中<span class="kw">高度連動</span>，構成整肅黨內路線異己的核心理論工具。</span></p>
+  </div>
+</div>
+      </div>
+
+      <!-- 底部口訣與頁尾 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span class="formula-label">✨ 實踐口訣：</span>
+          <span class="formula-highlight"><span class="keep-phrase">思想路線叫修正主義、</span><span class="keep-phrase">掌權人物叫走資派、</span><span class="keep-phrase">文革平反成歷史、</span><span class="keep-phrase">網路偶借諷權貴！</span></span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #13</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

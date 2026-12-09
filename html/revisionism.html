@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>什麼是修正主義？三大領域的截然不同含義 - 學習圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../templates/macaron-style.css">
+  <style>
+    .title-br-a4 { display: none; }
+    .icon-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-canvas { padding: 32px 44px; }
+    .header-tags { margin-bottom: 8px; }
+    .title-row { margin-bottom: 10px; max-width: 88%; }
+    .main-title { font-size: 28px; }
+    .definition-box { padding: 12px 20px; margin-bottom: 14px; }
+    .def-text { font-size: 14.5px; }
+    .points-grid {
+      flex: 1;
+      gap: 18px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+    .point-card { padding: 18px 20px; gap: 10px; }
+    .point-title { font-size: 16.5px; }
+    .point-desc {
+      font-size: 13.5px;
+      line-height: 1.62;
+      gap: 12px;
+      flex: 1;
+      justify-content: space-evenly;
+    }
+    .sub-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sub-blue   { background: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD; }
+    .sub-pink   { background: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3; }
+    .sub-purple { background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
+    .sub-mint   { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+    .sub-peach  { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+
+    .kw {
+      font-weight: 800;
+      color: #1E293B;
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: none;
+    }
+    .point-1 .kw { text-decoration-color: rgba(244, 114, 182, 0.55); }
+    .point-2 .kw { text-decoration-color: rgba(56, 189, 248, 0.6); }
+    .point-3 .kw { text-decoration-color: rgba(167, 139, 250, 0.6); }
+
+    @media (max-width: 760px), print {
+      .card-canvas { padding: 32px 34px; }
+      .title-br-a4 { display: block; }
+      .title-row { max-width: 480px; margin-bottom: 10px; }
+      .main-title { font-size: 24.5px; }
+      .definition-box { padding: 12px 18px; margin-bottom: 12px; }
+      .def-text { font-size: 13.5px; }
+      .points-grid { gap: 12px; margin-bottom: 12px; }
+      .point-card { flex: 1; padding: 15px 18px; gap: 8px; }
+      .point-title { font-size: 15.5px; }
+      .point-desc { font-size: 13px; line-height: 1.55; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-canvas theme-blueberry layout-3 ">
+    <!-- 背景流動極光與 3D 浮雕裝飾層 (依卡片編號自動變奏配色與構圖) -->
+    <div class="bg-gradient-mesh">
+      <div class="mesh-glow-1"></div>
+      <div class="mesh-glow-2"></div>
+      <div class="mesh-glow-3"></div>
+      <div class="geo-3d shape-pill pos-tr"></div>
+      <div class="geo-3d shape-blob pos-ml"></div>
+      <div class="geo-3d shape-sphere pos-br"></div>
+      <div class="geo-3d shape-cube pos-bl"></div>
+      <div class="geo-3d shape-bubble pos-b1"></div>
+      <div class="geo-3d shape-bubble pos-b2"></div>
+    </div>
+
+    <!-- 前景資訊層 (保留右上角開闊視野，不放非文字方塊) -->
+    <div class="content-container">
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">人文歷史與政治哲學</span>
+          <span class="tag topic-tag">修正主義</span>
+          <span class="tag topic-tag">政治哲學</span>
+          <span class="tag topic-tag">國際關係與史學</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">什麼是修正主義？<span class="title-br-a4"></span>三大領域的截然不同含義</h2>
+        </div>
+      </div>
+
+      <!-- 核心定義卡片 -->
+      <div class="definition-box">
+        <div class="def-icon-box">💡</div>
+        <div class="def-text">
+          <span class="def-label">核心定義：</span>
+          <span class="def-body"><strong>修正主義</strong> (Revisionism) 源自拉丁語「<strong>重新審查</strong>」，在不同領域色彩迥異：在左派常帶<strong>貶義指控</strong>、在國際關係指<strong>挑戰現狀</strong>、在史學則兼具學術進步與政治爭議。</span>
+        </div>
+      </div>
+
+      <!-- 核心內容區 (自動對應並列卡片或果凍表格) -->
+      <div class="points-grid">
+        <div class="point-card point-1">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="20"/><line x1="5" y1="7" x2="19" y2="7"/><path d="M5 7l-2.5 6h5L5 7z" fill="#FECDD3"/><path d="M19 7l-2.5 6h5L19 7z" fill="#FECDD3"/><line x1="8" y1="20" x2="16" y2="20"/></svg></span>
+    1. 馬克思主義與政治哲學
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-blue">核心主張</span><span class="bullet-text">19 世紀末伯恩施坦提出，主張放棄暴力革命，改採<span class="kw">民主選舉與議會改良</span>實現社會主義。</span></p>
+    <p><span class="sub-pill sub-pink">語境色彩</span><span class="bullet-text">對正統馬列主義者而言是<span class="kw">貶義標籤</span>（被批背叛階級鬥爭），如冷戰時期中共批蘇聯為「蘇修」。</span></p>
+  </div>
+</div>
+        <div class="point-card point-2">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="#BAE6FD" fill-opacity="0.55"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg></span>
+    2. 國際關係（修正主義國家）
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-blue">核心主張</span><span class="bullet-text">指不滿現有國際秩序或權力分配，企圖<span class="kw">改變現狀</span>的國家（相對於維護體系的「現狀國家」）。</span></p>
+    <p><span class="sub-pill sub-purple">代表案例</span><span class="bullet-text">美國國家安全戰略報告曾將中、俄定位為<span class="kw">修正主義強權</span>，認為其試圖重塑二戰後國際規則。</span></p>
+  </div>
+</div>
+        <div class="point-card point-3">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#DDD6FE" fill-opacity="0.6"/><line x1="7" y1="9" x2="14" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/><line x1="7" y1="17" x2="11" y2="17"/></svg></span>
+    3. 歷史學（歷史修正主義）
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-mint">學術正面</span><span class="bullet-text">依新史料、考古證據或多元視角推翻傳統單一敘事，使歷史更接近全貌，屬<span class="kw">史學正常進步</span>。</span></p>
+    <p><span class="sub-pill sub-peach">政治負面</span><span class="bullet-text">常指為政治目的刻意<span class="kw">扭曲或否認</span>公認史實（歷史否認主義，如否認二戰大屠殺或侵略責任）。</span></p>
+  </div>
+</div>
+      </div>
+
+      <!-- 底部口訣與頁尾 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span class="formula-label">✨ 實踐口訣：</span>
+          <span class="formula-highlight"><span class="keep-phrase">近代史看議會改良、</span><span class="keep-phrase">國際新聞看挑戰秩序、</span><span class="keep-phrase">史學爭議看重審或否認！</span></span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #12</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
