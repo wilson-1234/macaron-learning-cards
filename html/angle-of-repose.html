@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>什麼是休止角？看懂顆粒堆積的物理極限 - 學習圖卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../templates/macaron-style.css">
+  <style>
+    .title-br-a4 { display: none; }
+    .icon-svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-canvas { padding: 30px 44px; }
+    .header-tags { margin-bottom: 6px; }
+    .title-row { margin-bottom: 8px; max-width: 88%; }
+    .main-title { font-size: 28px; }
+    .definition-box { padding: 11px 20px; margin-bottom: 12px; }
+    .def-text { font-size: 14px; }
+    .points-grid {
+      flex: 1;
+      gap: 16px;
+      margin-bottom: 12px;
+      align-items: stretch;
+    }
+    .point-card { padding: 16px 18px; gap: 9px; }
+    .point-title { font-size: 15.8px; }
+    .point-desc {
+      font-size: 12.8px;
+      line-height: 1.52;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-evenly;
+    }
+    /* 多色小標題膠囊 + 懸掛對齊 */
+    .sub-pill {
+      font-size: 10.8px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sub-pink   { background: #FFF1F2; color: #E11D48; border: 1px solid #FECDD3; }
+    .sub-blue   { background: #E0F2FE; color: #0284C7; border: 1px solid #BAE6FD; }
+    .sub-mint   { background: #ECFDF5; color: #059669; border: 1px solid #A7F3D0; }
+    .sub-purple { background: #EEF2FF; color: #4338CA; border: 1px solid #C7D2FE; }
+    .sub-yellow { background: #FEFCE8; color: #B45309; border: 1px solid #FDE047; }
+    .sub-peach  { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+
+    .kw {
+      font-weight: 800;
+      color: #1E293B;
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: none;
+    }
+    .point-1 .kw { text-decoration-color: rgba(244, 114, 182, 0.55); }
+    .point-3 .kw { text-decoration-color: rgba(52, 211, 153, 0.6); }
+
+    /* 馬卡龍橫向長條圖 (Bar Chart) */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-evenly;
+    }
+    .bar-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      color: #3C3C3D;
+    }
+    .bar-name { font-weight: 800; }
+    .bar-val { font-weight: 800; color: #0284C7; font-size: 11.5px; white-space: nowrap; }
+    .bar-track {
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(226, 232, 240, 0.65);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+    .bar-1 { width: 50%; background: linear-gradient(90deg, #67E8F9, #38BDF8); }
+    .bar-2 { width: 58%; background: linear-gradient(90deg, #6EE7B7, #34D399); }
+    .bar-3 { width: 75%; background: linear-gradient(90deg, #FDE047, #F59E0B); }
+    .bar-4 { width: 88%; background: linear-gradient(90deg, #FBCFE8, #F472B6); }
+    .bar-5 { width: 92%; background: linear-gradient(90deg, #DDD6FE, #8B5CF6); }
+    .bar-note { font-size: 11px; color: #64748B; }
+
+    /* 物理角度示意圖卡片 */
+    .diagram-box {
+      margin-top: 4px;
+      padding: 8px 12px;
+      border-radius: 14px;
+      background: rgba(248, 250, 252, 0.85);
+      border: 1.5px dashed #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .diagram-caption {
+      font-size: 11.2px;
+      line-height: 1.45;
+      color: #475569;
+    }
+    .diagram-caption strong { color: #262B33; }
+
+    @media (max-width: 760px), print {
+      .card-canvas { padding: 28px 32px; }
+      .title-br-a4 { display: block; }
+      .title-row { max-width: 480px; margin-bottom: 8px; }
+      .main-title { font-size: 24px; }
+      .definition-box { padding: 11px 16px; margin-bottom: 10px; }
+      .def-text { font-size: 13px; }
+      .points-grid { gap: 10px; margin-bottom: 10px; }
+      .point-card { padding: 12px 16px; gap: 6px; }
+      .point-title { font-size: 14.8px; }
+      .point-desc { font-size: 12px; line-height: 1.45; gap: 4px; flex: none; justify-content: flex-start; }
+      .bar-chart { gap: 5px; }
+      .bar-label-row { font-size: 11.5px; }
+      .bar-track { height: 9px; }
+      .diagram-box { padding: 6px 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-canvas theme-strawberry layout-1 ">
+    <!-- 背景流動極光與 3D 浮雕裝飾層 (依卡片編號自動變奏配色與構圖) -->
+    <div class="bg-gradient-mesh">
+      <div class="mesh-glow-1"></div>
+      <div class="mesh-glow-2"></div>
+      <div class="mesh-glow-3"></div>
+      <div class="geo-3d shape-sphere pos-tr"></div>
+      <div class="geo-3d shape-pill pos-ml"></div>
+      <div class="geo-3d shape-cube pos-br"></div>
+      <div class="geo-3d shape-mini pos-bl"></div>
+      <div class="geo-3d shape-bubble pos-b1"></div>
+      <div class="geo-3d shape-bubble pos-b2"></div>
+    </div>
+
+    <!-- 前景資訊層 (保留右上角開闊視野，不放非文字方塊) -->
+    <div class="content-container">
+      <div>
+        <div class="header-tags">
+          <span class="tag category-tag">物理力學與工程科普</span>
+          <span class="tag topic-tag">休止角</span>
+          <span class="tag topic-tag">摩擦力</span>
+          <span class="tag topic-tag">粉體與地質</span>
+        </div>
+        <div class="title-row">
+          <h2 class="main-title">什麼是休止角？<span class="title-br-a4"></span>看懂顆粒堆積的物理極限</h2>
+        </div>
+      </div>
+
+      <!-- 核心定義卡片 -->
+      <div class="definition-box">
+        <div class="def-icon-box">💡</div>
+        <div class="def-text">
+          <span class="def-label">核心定義：</span>
+          <span class="def-body"><strong>休止角</strong> (Angle of Repose) 是鬆散顆粒自然堆積且不崩塌的<strong>最大斜坡夾角</strong>；角度一旦超過極限，重力就會克服摩擦力使表層顆粒向下滑落，直到坡度重新回到休止角。</span>
+        </div>
+      </div>
+
+      <!-- 核心內容區 (自動對應並列卡片或果凍表格) -->
+      <div class="points-grid">
+        <div class="point-card point-1">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" fill="#FECDD3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.09H21a2 2 0 1 1 0 4h-.09c-.63.07-1.14.49-1.51 1z"/></svg></span>
+    1. 三大影響因素
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-pink">形狀粗糙度</span><span class="bullet-text">有稜角碎石容易<span class="kw">互相卡住</span>（角度大）；光滑玻璃珠易滾動（角度小）。</span></p>
+    <p><span class="sub-pill sub-blue">粒徑大小</span><span class="bullet-text">顆粒越細，表面積與<span class="kw">凡得瓦力／靜電力</span>越強，休止角越大。</span></p>
+    <p><span class="sub-pill sub-mint">含水量</span><span class="bullet-text">適量水形成<span class="kw">液橋黏聚</span>（濕沙堡更穩）；過飽和變潤滑劑引發泥流。</span></p>
+  </div>
+</div>
+        <div class="point-card point-2">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="12" width="3" height="8" rx="1" fill="#BAE6FD"/><rect x="10.5" y="8" width="3" height="12" rx="1" fill="#A7F3D0"/><rect x="16" y="4" width="3" height="16" rx="1" fill="#FECDD3"/></svg></span>
+    2. 常見物質休止角
+  </div>
+  <div class="bar-chart">
+    <div class="bar-item">
+      <div class="bar-label-row"><span class="bar-name">小麥、玉米等穀物</span><span class="bar-val">25° – 30°</span></div>
+      <div class="bar-track"><div class="bar-fill bar-1"></div></div>
+      <div class="bar-note">極易流動，適合筒倉輸送</div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label-row"><span class="bar-name">乾細沙</span><span class="bar-val">30° – 35°</span></div>
+      <div class="bar-track"><div class="bar-fill bar-2"></div></div>
+      <div class="bar-note">流動性良好</div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label-row"><span class="bar-name">碎石、礫石</span><span class="bar-val">35° – 45°</span></div>
+      <div class="bar-track"><div class="bar-fill bar-3"></div></div>
+      <div class="bar-note">顆粒互鎖強，邊坡較陡</div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label-row"><span class="bar-name">麵粉、藥粉（細粉體）</span><span class="bar-val">40° – 55°</span></div>
+      <div class="bar-track"><div class="bar-fill bar-4"></div></div>
+      <div class="bar-note">黏附性高，流動性差</div>
+    </div>
+    <div class="bar-item">
+      <div class="bar-label-row"><span class="bar-name">潮濕沙土</span><span class="bar-val">45° 以上</span></div>
+      <div class="bar-track"><div class="bar-fill bar-5"></div></div>
+      <div class="bar-note">表面張力黏聚，可近垂直堆疊</div>
+    </div>
+  </div>
+</div>
+        <div class="point-card point-3">
+  <div class="point-title">
+    <span class="icon-svg"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#3C3C3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18" /><path d="M5 20L12 6l7 14" fill="#A7F3D0" fill-opacity="0.55"/></svg></span>
+    3. 主要應用與圖解
+  </div>
+  <div class="point-desc">
+    <p><span class="sub-pill sub-purple">地質土木</span><span class="bullet-text">評估山坡地與土石壩<span class="kw">邊坡穩定性</span>，預防山崩與土石流。</span></p>
+    <p><span class="sub-pill sub-yellow">粉體製藥</span><span class="bullet-text">衡量粉末流動性（<span class="kw">&lt; 30° 極佳</span>），設計料斗與輸送帶傾角。</span></p>
+    <p><span class="sub-pill sub-peach">農業倉儲</span><span class="bullet-text">精算穀倉、煤場的<span class="kw">最大堆放體積</span>與安全儲存高度。</span></p>
+  </div>
+  <div class="diagram-box">
+    <svg viewBox="0 0 130 68" width="118" height="62" style="flex-shrink:0;">
+      <!-- 沙堆三角與水平面 -->
+      <polygon points="12,56 65,12 118,56" fill="#FFD8EE" fill-opacity="0.65" stroke="#3C3C3D" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="4" y1="56" x2="126" y2="56" stroke="#3C3C3D" stroke-width="2" stroke-linecap="round"/>
+      <!-- 角度弧線 θ -->
+      <path d="M 32,56 A 20,20 0 0 0 27,43" fill="none" stroke="#E11D48" stroke-width="2"/>
+      <text x="36" y="51" font-size="11" font-weight="900" fill="#E11D48">θ</text>
+      <!-- 下滑方向箭頭 -->
+      <line x1="76" y1="16" x2="104" y2="39" stroke="#0284C7" stroke-width="2" stroke-linecap="round"/>
+      <polyline points="99,40 105,40 104,34" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="diagram-caption">
+      <strong>斜坡與水平面最大夾角 θ</strong><br>超過 θ 即受重力下滑
+    </div>
+  </div>
+</div>
+      </div>
+
+      <!-- 底部口訣與頁尾 -->
+      <div class="footer-bar">
+        <div class="formula-box">
+          <span class="formula-label">✨ 實踐口訣：</span>
+          <span class="formula-highlight"><span class="keep-phrase">稜角越粗角度大、</span><span class="keep-phrase">適度濕潤靠液橋、</span><span class="keep-phrase">小於三十好流動、</span><span class="keep-phrase">超過極限必滑落！</span></span>
+        </div>
+        <div class="brand-tag">LEARNING CARD #14</div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
