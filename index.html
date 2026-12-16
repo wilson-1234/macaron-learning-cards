@@ -150,6 +150,9 @@
       background: #F8FAFC;
       aspect-ratio: 680 / 962;
     }
+    .thumb-wrap.thumb-16x9 {
+      aspect-ratio: 16 / 9;
+    }
     .thumb-wrap img {
       width: 100%;
       height: 100%;
@@ -239,15 +242,15 @@
   <div class="container">
     <header class="hero">
       <span class="hero-badge">🍨 Macaron Learning Card Gallery</span>
-      <h1>馬卡龍學習圖卡作品集</h1>
+      <h1>學習圖卡與簡報作品集</h1>
       <p>
-        透過「Markdown 筆記審查 ➔ 雙模版響應式 HTML 預覽 ➔ Retina 2x 高畫質 PNG 導出」三階段門禁工作流打造。
-        固定採用清新馬卡龍極光果凍風，涵蓋 AI 科技、系統架構、經濟思維與認知心理等跨領域主題，支援 A4 直式與 16:9 橫式雙版本。
+        透過三階段門禁工作流打造：涵蓋<strong>風格 A「清新馬卡龍極光果凍風」</strong>單頁學習圖卡（A4 直式＋16:9 橫式），以及<strong>風格 B「Q版療癒手繪風」</strong>16:9 多頁簡報懶人包（支援手機免下載滑動檢視）。
       </p>
     </header>
 
     <div class="filters">
-      <button class="filter-btn active" data-cat="all">全部作品 (13)</button>
+      <button class="filter-btn active" data-cat="all">全部作品 (14)</button>
+      <button class="filter-btn" data-cat="chibi">Q版手繪簡報 (1)</button>
       <button class="filter-btn" data-cat="ai">AI 與科技 (6)</button>
       <button class="filter-btn" data-cat="workflow">系統與工作流 (2)</button>
       <button class="filter-btn" data-cat="mindset">思維與經濟 (2)</button>
@@ -480,6 +483,22 @@
           <a class="btn btn-primary" href="png/angle-of-repose.png" target="_blank">A4 直式 PNG</a>
           <a class="btn btn-land" href="png/angle-of-repose-landscape.png" target="_blank">16:9 橫式 PNG</a>
           <a class="btn btn-html" href="html/angle-of-repose.html" target="_blank">網頁版</a>
+        </div>
+      </article>
+      <!-- #15 東華交換學生完全指南 (Q版療癒手繪風 24 頁簡報) -->
+      <article class="work-card" data-cat="chibi">
+        <a class="thumb-wrap thumb-16x9" href="html/ndhu-exchange-guide-viewer.html" target="_blank">
+          <img src="png/ndhu-exchange-guide-01.png" alt="從零開始申請交換學生：東華大學完全指南" loading="lazy">
+        </a>
+        <div class="card-meta">
+          <span class="cat-pill">Q版療癒手繪風 · 24頁簡報</span>
+          <span class="card-num">#15</span>
+        </div>
+        <h2 class="work-title">從零開始申請交換學生：東華大學完全指南</h2>
+        <p class="work-desc">風格 B 首作。淺奶油底紙搭配粉圓體、芫荽體與 14 款去背 Q 版貼圖，完整保留 14 張實戰截圖與圓夢經費資源。</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="html/ndhu-exchange-guide-viewer.html" target="_blank">📱 手機免下載線上檢視 (24頁)</a>
+          <a class="btn btn-land" href="png/ndhu-exchange-guide-01.png" target="_blank">封面原圖</a>
         </div>
       </article>
     </main>
