@@ -35,7 +35,6 @@
       margin: 0 auto;
     }
 
-    /* 頂部導覽列 */
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -92,7 +91,6 @@
       color: #FFFFFF;
     }
 
-    /* 標題卡 */
     .deck-header {
       background: var(--paper);
       border: 1.5px solid var(--border);
@@ -137,7 +135,6 @@
       white-space: nowrap;
     }
 
-    /* Carousel 輪播檢視器 */
     .carousel-shell {
       position: relative;
     }
@@ -175,7 +172,6 @@
       background: #FFFDF8;
     }
 
-    /* 左右控制按鈕（在手機下方＋桌面兩側皆好按，目標 >= 44px） */
     .carousel-controls {
       display: flex;
       align-items: center;
@@ -213,7 +209,6 @@
       font-weight: 700;
     }
 
-    /* 頁碼導覽顆粒 */
     .carousel-markers {
       display: flex;
       flex-wrap: wrap;
@@ -247,7 +242,6 @@
       transform: scale(1.08);
     }
 
-    /* 上下長圖模式 */
     .carousel-shell.vertical-mode .carousel-track {
       flex-direction: column;
       overflow-x: visible;
@@ -295,7 +289,7 @@
       <div class="page-counter" id="pageCounter">01 / 24</div>
     </header>
 
-    <section class="carousel-shell" id="carouselShell" aria-roledescription="carousel" aria-label="從零開始申請交換學生簡報頁面">
+    <section class="carousel-shell" id="carouselShell" aria-roledescription="carousel" aria-label="從零開始申請交換學生：東華大學完全指南簡報頁面">
       <div class="carousel-controls">
         <button type="button" class="nav-btn" id="prevBtn" aria-label="上一頁">← 上一頁</button>
         <span class="swipe-hint">手機可左右滑動換頁，或點下方頁碼跳轉</span>
@@ -303,7 +297,6 @@
       </div>
 
       <div class="carousel-track" id="track" tabindex="0" role="group" aria-label="簡報投影片" style="margin-top: 12px;">
-        <!-- 24 張投影片由腳本配合完整靜態備援生成 -->
       </div>
 
       <p class="visually-hidden" id="liveStatus" role="status" aria-live="polite"></p>
@@ -313,7 +306,10 @@
   </div>
 
   <script type="module">
+    const slug = "ndhu-exchange-guide";
+    const safeAltPrefix = "從零開始申請交換學生：東華大學完全指南";
     const totalSlides = 24;
+    const totalPadded = String(totalSlides).padStart(2, '0');
     const track = document.getElementById('track');
     const markers = document.getElementById('markers');
     const prevBtn = document.getElementById('prevBtn');
@@ -336,8 +332,8 @@
       slide.setAttribute('aria-label', `第 ${i} 頁，共 ${totalSlides} 頁`);
 
       const img = document.createElement('img');
-      img.src = `../png/ndhu-exchange-guide-${num}.png`;
-      img.alt = `從零開始申請交換學生簡報 第 ${i} 頁`;
+      img.src = `../png/${slug}-${num}.png`;
+      img.alt = `${safeAltPrefix} 第 ${i} 頁`;
       img.loading = i <= 3 ? 'eager' : 'lazy';
       slide.appendChild(img);
       track.appendChild(slide);
@@ -374,7 +370,7 @@
     }
 
     function syncMarkersAndCounter(idx) {
-      pageCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${totalSlides}`;
+      pageCounter.textContent = `${String(idx + 1).padStart(2, '0')} / ${totalPadded}`;
       markerButtons.forEach((b, i) => {
         if (i === idx) b.setAttribute('aria-current', 'true');
         else b.removeAttribute('aria-current');
@@ -441,7 +437,6 @@
       track.addEventListener('scrollend', handleSettled);
     }
 
-    // 鍵盤左右鍵切換（不覆寫按鈕內部預設行為）
     track.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') {
         e.preventDefault();
@@ -466,7 +461,6 @@
       btnListMode.setAttribute('aria-pressed', 'true');
     });
 
-    // 初始化第 1 頁狀態（不觸發螢幕閱讀器播報）
     syncMarkersAndCounter(0);
     syncButtons(0);
   </script>

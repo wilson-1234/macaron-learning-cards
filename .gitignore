@@ -4,3 +4,8 @@ __pycache__/
 test_edge.png
 .DS_Store
 Thumbs.db
+.obsidian/
+assets/fonts/
+iansui/
+*.ttf
+*.otf

@@ -75,4 +75,9 @@ description: Q版療癒手繪風 16:9 簡報圖卡製作規範與自動化產出
    - 匯出前先檢查每頁是否有文字溢出卡片邊界、角色遮擋文字或過度留白，若有先向使用者回報。
    - 執行 `python scripts/export_pptx_png.py pptx/<主題名稱>.pptx <主題名稱>` 匯出 `png/<主題名稱>-01.png`、`png/<主題名稱>-02.png`…。
 4. **線上展示與手機檢視原則**：
-   - 完成階段 3 PNG 匯出後，線上分享與手機免下載檢視**以 GitHub Pages 為主**（為多頁簡報建立 `html/<主題名稱>-viewer.html` 滑動輪播檢視頁並更新 `index.html` 作品集後推送）；匯入 Canva 僅作為備用選項。
+   - 完成階段 3 PNG 匯出後，線上分享與手機免下載檢視**以 GitHub Pages 為主**；匯入 Canva 僅作為備用選項。
+   - 執行以下腳本自動產生 `html/<主題名稱>-viewer.html` 手機滑動／展開檢視頁（會自動掃描 `png/<主題名稱>-01.png`～`NN.png`）：
+     ```bash
+     python scripts/build_pptx_viewer.py <主題名稱> --title "簡報標題" --subtitle "副標題說明"
+     ```
+   - 再更新 `index.html` 加入新作品卡片並推送至 GitHub Pages。
