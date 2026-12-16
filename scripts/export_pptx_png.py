@@ -2,10 +2,10 @@
 階段 3：將 Q版療癒手繪風 PPTX 簡報匯出為高畫質 16:9 PNG 圖檔
 用法：
   python scripts/export_pptx_png.py pptx/my-topic.pptx
-  python scripts/export_pptx_png.py pptx/my-topic.pptx my-topic
+  python scripts/export_pptx_png.py pptx/my-topic.pptx my-topic --folder 主題資料夾名稱
 
 輸出：
-  png/<主題名稱>-01.png, png/<主題名稱>-02.png, ... (預設 1920x1080)
+  png/<資料夾名稱>/<主題名稱>-01.png, ... (預設 1920x1080)
 """
 
 from pathlib import Path
@@ -109,13 +109,17 @@ try {{
 
 
 def main() -> None:
-    if len(sys.argv) < 2:
-        print("用法：python scripts/export_pptx_png.py <pptx檔案路徑> [輸出前綴名稱]")
-        sys.exit(1)
+    import argparse
 
-    pptx_path = Path(sys.argv[1])
-    slug = sys.argv[2] if len(sys.argv) >= 3 else pptx_path.stem
-    export_pptx_to_png(pptx_path, slug)
+    parser = argparse.ArgumentParser(description="將 PPTX 匯出為高畫質 16:9 PNG（自動打包至 png/<folder>/）")
+    parser.add_argument("pptx_path", type=Path, help="PPTX 簡報檔案路徑")
+    parser.add_argument("slug", nargs="?", default=None, help="輸出檔名前綴（預設與檔名相同）")
+    parser.add_argument("--folder", default=None, help="png/ 下的子資料夾名稱（預設與 slug 相同）")
+    args = parser.parse_args()
+
+    slug = args.slug or args.pptx_path.stem
+    folder = args.folder or slug
+    export_pptx_to_png(args.pptx_path, slug, out_dir=PNG_DIR / folder)
 
 
 if __name__ == "__main__":

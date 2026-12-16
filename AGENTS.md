@@ -16,7 +16,7 @@
    - **PNG 匯出模式**：A4 直式比例（1:1.414，1240x1754 像素），適合下載、列印或手機直向閱讀。
 4. **雙風格核准庫（於階段 2 選用）**：
    - **風格 A（預設）：清新馬卡龍冰淇淋風 - Q彈幾何立體版**（`macaron-learning-card`）— 單頁響應式 HTML，兼具 16:9 橫式預覽與 A4 直式 PNG 匯出。
-   - **風格 B：Q版療癒手繪風 - 16:9 多頁簡報版**（`chibi-handdrawn-pptx`）— 16:9 橫式多頁簡報 PPTX（`pptx/*.pptx`），透過桌面版 PowerPoint 匯出 `png/<主題名稱>-01.png` 序列圖卡；素材統一整理於 `assets/chibi-handdrawn/`，每次新增貼圖時必先執行 `python scripts/prepare_chibi_assets.py` 去背分類。
+   - **風格 B：Q版療癒手繪風 - 16:9 多頁簡報版**（`chibi-handdrawn-pptx`）— 16:9 橫式多頁簡報 PPTX（`pptx/*.pptx`），透過桌面版 PowerPoint 匯出並打包至 `png/<簡報資料夾名稱>/<主題名稱>-01.png` 序列圖卡；素材統一整理於 `assets/chibi-handdrawn/`，每次新增貼圖時必先執行 `python scripts/prepare_chibi_assets.py` 去背分類。
 5. **強制啟用對應專用 Skill**：
    - 製作風格 A HTML 圖卡時，**必須一律調用與遵循 `.gemini/skills/macaron-learning-card/SKILL.md`**。
    - 製作風格 B PPTX 簡報時，**必須一律調用與遵循 `.gemini/skills/chibi-handdrawn-pptx/SKILL.md`**，不得自行混雜兩種風格。

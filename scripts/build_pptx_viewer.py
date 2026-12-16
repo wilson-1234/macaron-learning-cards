@@ -1,13 +1,13 @@
 """
 自動生成「Q版療癒手繪風」多頁簡報的手機免下載輪播檢視頁 (HTML Viewer)
 用法：
-  python scripts/build_pptx_viewer.py <主題slug> --title "簡報標題" [--subtitle "副標題說明"]
+  python scripts/build_pptx_viewer.py <主題slug> --title "簡報標題" [--folder "png子資料夾名稱"] [--subtitle "副標題說明"]
 
 範例：
-  python scripts/build_pptx_viewer.py ndhu-exchange-guide --title "從零開始申請交換學生：東華大學完全指南" --subtitle "免下載手機直覺檢視｜涵蓋申請流程、重要時程、語言檢定、備考資源與經費補助"
+  python scripts/build_pptx_viewer.py ndhu-exchange-guide --folder 從零開始申請交換學生 --title "從零開始申請交換學生：東華大學完全指南"
 
 功能：
-1. 自動偵測 `png/<slug>-01.png` ~ `png/<slug>-NN.png` 的總頁數（亦可用 --pages 手動指定）。
+1. 自動偵測 `png/<folder>/<slug>-01.png` ~ `NN.png` 的總頁數（若無 --folder 則自動搜尋 png/ 與子資料夾）。
 2. 自動套用符合 Modern Web Guidance 規範的原生 CSS Scroll-Snap 左右滑動輪播＋全部展開雙模式，
    輸出至 `html/<slug>-viewer.html`，方便推送至 GitHub Pages 供手機免下載瀏覽。
 """
@@ -330,6 +330,7 @@ VIEWER_TEMPLATE = """<!DOCTYPE html>
 
   <script type="module">
     const slug = {js_slug};
+    const folderPrefix = {js_folder_prefix};
     const safeAltPrefix = {js_title};
     const totalSlides = {total};
     const totalPadded = String(totalSlides).padStart(2, '0');
@@ -355,7 +356,7 @@ VIEWER_TEMPLATE = """<!DOCTYPE html>
       slide.setAttribute('aria-label', `第 ${{i}} 頁，共 ${{totalSlides}} 頁`);
 
       const img = document.createElement('img');
-      img.src = `../png/${{slug}}-${{num}}.png`;
+      img.src = `../png/${{folderPrefix}}${{slug}}-${{num}}.png`;
       img.alt = `${{safeAltPrefix}} 第 ${{i}} 頁`;
       img.loading = i <= 3 ? 'eager' : 'lazy';
       slide.appendChild(img);
@@ -492,23 +493,35 @@ VIEWER_TEMPLATE = """<!DOCTYPE html>
 """
 
 
-def detect_slide_count(slug: str) -> int:
+def detect_slide_count(slug: str, folder: str | None = None) -> tuple[int, str | None]:
     pattern = re.compile(rf"^{re.escape(slug)}-(\d+)\.png$")
-    nums = []
-    if PNG_DIR.exists():
-        for p in PNG_DIR.iterdir():
-            m = pattern.match(p.name)
-            if m:
-                nums.append(int(m.group(1)))
-    if not nums:
-        raise FileNotFoundError(f"在 {PNG_DIR} 找不到 {slug}-01.png 等對應圖檔，請先執行階段 3 匯出。")
-    return max(nums)
+    search_dirs: list[tuple[Path, str | None]] = []
+    if folder:
+        search_dirs.append((PNG_DIR / folder, folder))
+    else:
+        search_dirs.append((PNG_DIR / slug, slug))
+        search_dirs.append((PNG_DIR, None))
+        if PNG_DIR.exists():
+            for sub in sorted(PNG_DIR.iterdir()):
+                if sub.is_dir() and sub.name != slug:
+                    search_dirs.append((sub, sub.name))
+
+    for d, resolved_folder in search_dirs:
+        if not d.exists():
+            continue
+        nums = [int(m.group(1)) for p in d.iterdir() if (m := pattern.match(p.name))]
+        if nums:
+            return max(nums), resolved_folder
+
+    raise FileNotFoundError(f"在 {PNG_DIR} 找不到 {slug}-01.png 等對應圖檔，請先執行階段 3 匯出。")
 
 
-def build_viewer(slug: str, title: str, subtitle: str, pages: int | None = None) -> Path:
+def build_viewer(slug: str, title: str, subtitle: str, pages: int | None = None, folder: str | None = None) -> Path:
     import json
 
-    total = pages if pages is not None else detect_slide_count(slug)
+    detected_total, resolved_folder = detect_slide_count(slug, folder=folder)
+    total = pages if pages is not None else detected_total
+    folder_prefix = f"{resolved_folder}/" if resolved_folder else ""
     out_path = HTML_DIR / f"{slug}-viewer.html"
     HTML_DIR.mkdir(parents=True, exist_ok=True)
     rendered = VIEWER_TEMPLATE.format(
@@ -517,21 +530,23 @@ def build_viewer(slug: str, title: str, subtitle: str, pages: int | None = None)
         total=total,
         total_padded=f"{total:02d}",
         js_slug=json.dumps(slug, ensure_ascii=False),
+        js_folder_prefix=json.dumps(folder_prefix, ensure_ascii=False),
         js_title=json.dumps(title, ensure_ascii=False),
     )
     out_path.write_text(rendered, encoding="utf-8")
-    print(f"✨ 已生成手機滑動檢視頁：{out_path.relative_to(ROOT)}（共 {total} 頁）")
+    print(f"✨ 已生成手機滑動檢視頁：{out_path.relative_to(ROOT)}（共 {total} 頁，來源：png/{folder_prefix}）")
     return out_path
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="生成 Q 版療癒手繪風多頁簡報之手機免下載輪播檢視頁")
-    parser.add_argument("slug", help="主題檔名前綴（對應 png/<slug>-01.png）")
+    parser.add_argument("slug", help="主題檔名前綴（對應 png/<folder>/<slug>-01.png）")
     parser.add_argument("--title", required=True, help="簡報頁面標題")
     parser.add_argument("--subtitle", default="手機免下載直覺檢視｜支援左右滑動換頁與全部展開模式", help="副標題說明")
+    parser.add_argument("--folder", default=None, help="png/ 下的簡報子資料夾名稱（省略則自動偵測）")
     parser.add_argument("--pages", type=int, default=None, help="總頁數（省略則自動掃描 png/ 目錄）")
     args = parser.parse_args()
-    build_viewer(args.slug, args.title, args.subtitle, args.pages)
+    build_viewer(args.slug, args.title, args.subtitle, args.pages, args.folder)
 
 
 if __name__ == "__main__":

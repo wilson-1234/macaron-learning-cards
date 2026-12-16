@@ -307,6 +307,7 @@
 
   <script type="module">
     const slug = "ndhu-exchange-guide";
+    const folderPrefix = "從零開始申請交換學生/";
     const safeAltPrefix = "從零開始申請交換學生：東華大學完全指南";
     const totalSlides = 24;
     const totalPadded = String(totalSlides).padStart(2, '0');
@@ -332,7 +333,7 @@
       slide.setAttribute('aria-label', `第 ${i} 頁，共 ${totalSlides} 頁`);
 
       const img = document.createElement('img');
-      img.src = `../png/${slug}-${num}.png`;
+      img.src = `../png/${folderPrefix}${slug}-${num}.png`;
       img.alt = `${safeAltPrefix} 第 ${i} 頁`;
       img.loading = i <= 3 ? 'eager' : 'lazy';
       slide.appendChild(img);
