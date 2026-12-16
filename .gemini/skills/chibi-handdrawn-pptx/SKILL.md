@@ -5,7 +5,7 @@ description: Q版療癒手繪風 16:9 簡報圖卡製作規範與自動化產出
 
 # Q版療癒手繪風學習簡報 Skill (`chibi-handdrawn-pptx`)
 
-本技能用於將階段 1 審核通過的 Markdown 筆記，透過 `python-pptx` 製作成溫馨療癒的 **16:9 橫式多頁簡報（`pptx/*.pptx`）**，再透過桌面版 PowerPoint 匯出高畫質 **PNG 序列圖卡（`png/<主題名稱>-01.png`）**。
+本技能用於將階段 1 審核通過的 Markdown 筆記，透過 `python-pptx` 製作成溫馨療癒的 **16:9 橫式多頁簡報（`pptx/*.pptx`）**，再透過桌面版 PowerPoint 匯出高畫質 **PDF（`pdf/<主題名稱>.pdf`）**。
 
 ---
 
@@ -71,13 +71,13 @@ description: Q版療癒手繪風 16:9 簡報圖卡製作規範與自動化產出
 
 1. **階段 1（`notes/*.md`）**：整理筆記並規劃投影片分頁大綱（P1～PN 每頁標題、重點與建議角色貼圖），經使用者確認後再進入階段 2。
 2. **階段 2（`pptx/*.pptx`）**：使用 `python-pptx` 生成 16:9 簡報存於 `pptx/<主題名稱>.pptx`，請使用者以 PowerPoint 開啟預覽（可直接微調文字或角色位置），確認後進入階段 3。
-3. **階段 3（`png/<簡報資料夾名稱>/<主題名稱>-01.png`）**：
+3. **階段 3（`pdf/<主題名稱>.pdf`，預設輸出 PDF）**：
    - 匯出前先檢查每頁是否有文字溢出卡片邊界、角色遮擋文字或過度留白，若有先向使用者回報。
-   - 執行 `python scripts/export_pptx_png.py pptx/<主題名稱>.pptx <主題名稱> --folder <簡報資料夾名稱>`，將序列圖卡統一打包存至 `png/<簡報資料夾名稱>/`（例如 `png/從零開始申請交換學生/`）。
-4. **線上展示與手機檢視原則**：
-   - 完成階段 3 PNG 匯出後，線上分享與手機免下載檢視**以 GitHub Pages 為主**；匯入 Canva 僅作為備用選項。
-   - 執行以下腳本自動產生 `html/<主題名稱>-viewer.html` 手機滑動／展開檢視頁（會自動掃描 `png/<主題名稱>-01.png`～`NN.png`）：
+   - 執行 `python scripts/export_pptx_png.py pptx/<主題名稱>.pptx <主題名稱> --pdf` 透過本機桌面版 PowerPoint 匯出 `pdf/<主題名稱>.pdf`（完整內嵌粉圓體與芫荽體，跨裝置不跑版）。
+   - 若使用者另外需要圖片版供網頁輪播，可加執行 `--png --folder <簡報資料夾名稱>` 打包至 `png/<簡報資料夾名稱>/`。
+4. **線上展示與分享原則**：
+   - 單純閱讀或傳閱可直接分享階段 3 匯出的 `pdf/<主題名稱>.pdf`；若要放上 GitHub Pages 做手機免下載左右滑動檢視，可再轉出序列 PNG 並執行：
      ```bash
-     python scripts/build_pptx_viewer.py <主題名稱> --title "簡報標題" --subtitle "副標題說明"
+     python scripts/build_pptx_viewer.py <主題名稱> --folder <簡報資料夾名稱> --title "簡報標題" --subtitle "副標題說明"
      ```
-   - 再更新 `index.html` 加入新作品卡片並推送至 GitHub Pages。
+   - 再更新 `index.html` 加入新作品卡片（可同時附上 PDF 與輪播連結）並推送至 GitHub Pages。匯入 Canva 僅作為備用選項。

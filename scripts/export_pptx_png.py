@@ -1,11 +1,12 @@
 """
-階段 3：將 Q版療癒手繪風 PPTX 簡報匯出為高畫質 16:9 PNG 圖檔
+階段 3：將 Q版療癒手繪風 PPTX 簡報匯出為高畫質 PDF（預設）或 16:9 PNG 圖檔
 用法：
-  python scripts/export_pptx_png.py pptx/my-topic.pptx
-  python scripts/export_pptx_png.py pptx/my-topic.pptx my-topic --folder 主題資料夾名稱
+  python scripts/export_pptx_png.py pptx/my-topic.pptx my-topic --pdf
+  python scripts/export_pptx_png.py pptx/my-topic.pptx my-topic --png --folder 主題資料夾名稱
 
 輸出：
-  png/<資料夾名稱>/<主題名稱>-01.png, ... (預設 1920x1080)
+  --pdf (預設)：pdf/<主題名稱>.pdf
+  --png：png/<資料夾名稱>/<主題名稱>-01.png, ... (1920x1080)
 """
 
 from pathlib import Path
@@ -14,6 +15,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 PNG_DIR = ROOT / "png"
+PDF_DIR = ROOT / "pdf"
 
 
 def export_pptx_to_png(
@@ -111,15 +113,20 @@ try {{
 def main() -> None:
     import argparse
 
-    parser = argparse.ArgumentParser(description="將 PPTX 匯出為高畫質 16:9 PNG（自動打包至 png/<folder>/）")
+    parser = argparse.ArgumentParser(description="將 PPTX 透過本機 PowerPoint 匯出為 PDF（預設）或 16:9 PNG")
     parser.add_argument("pptx_path", type=Path, help="PPTX 簡報檔案路徑")
     parser.add_argument("slug", nargs="?", default=None, help="輸出檔名前綴（預設與檔名相同）")
+    parser.add_argument("--pdf", action="store_true", help="匯出為 pdf/<slug>.pdf（未指定 --png 時之預設模式）")
+    parser.add_argument("--png", action="store_true", help="匯出為 png/<folder>/<slug>-01.png 序列圖片")
     parser.add_argument("--folder", default=None, help="png/ 下的子資料夾名稱（預設與 slug 相同）")
     args = parser.parse_args()
 
     slug = args.slug or args.pptx_path.stem
-    folder = args.folder or slug
-    export_pptx_to_png(args.pptx_path, slug, out_dir=PNG_DIR / folder)
+    if args.png:
+        folder = args.folder or slug
+        export_pptx_to_png(args.pptx_path, slug, out_dir=PNG_DIR / folder)
+    else:
+        export_pptx_to_pdf(args.pptx_path, PDF_DIR / f"{slug}.pdf")
 
 
 if __name__ == "__main__":
