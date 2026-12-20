@@ -17,9 +17,11 @@
 4. **雙風格核准庫（於階段 2 選用）**：
    - **風格 A（預設）：清新馬卡龍冰淇淋風 - Q彈幾何立體版**（`macaron-learning-card`）— 單頁響應式 HTML，兼具 16:9 橫式預覽與 A4 直式 PNG 匯出。
    - **風格 B：Q版療癒手繪風 - 16:9 多頁簡報版**（`chibi-handdrawn-pptx`）— 16:9 橫式多頁簡報 PPTX（`pptx/*.pptx`），階段 3 透過桌面版 PowerPoint 匯出高畫質 **PDF**（`pdf/<主題名稱>.pdf`，完整內嵌字體不跑版；若需線上輪播可另行選用 PNG 匯出）；素材統一整理於 `assets/chibi-handdrawn/`，每次新增貼圖時必先執行 `python scripts/prepare_chibi_assets.py` 去背分類。
+   - **風格 B-2：Q版療癒手繪風 - HTML 簡報版**（`chibi-handdrawn-slides`）— 同一套素材與視覺規範，改用 HTML／Claude Slides 製作 16:9 簡報，多了「每頁配背景與角色表」和「去 AI 味改字」兩步；要線上簡報或快速出 PDF 時用這份。
 5. **強制啟用對應專用 Skill**：
    - 製作風格 A HTML 圖卡時，**必須一律調用與遵循 `.gemini/skills/macaron-learning-card/SKILL.md`**。
    - 製作風格 B PPTX 簡報時，**必須一律調用與遵循 `.gemini/skills/chibi-handdrawn-pptx/SKILL.md`**，不得自行混雜兩種風格。
+   - 製作風格 B-2 HTML 簡報時，**必須一律調用與遵循 `.gemini/skills/chibi-handdrawn-slides/SKILL.md`**。
 
 ---
 

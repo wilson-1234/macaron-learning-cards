@@ -9,3 +9,8 @@ assets/fonts/
 iansui/
 *.ttf
 *.otf
+
+# 簡報成果與素材只留在本機，不推上 GitHub
+html/data-stays-home/
+pdf/data-stays-home.pdf
+assets/notes-images/data-stays-home/
